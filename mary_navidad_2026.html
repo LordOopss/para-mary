@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mary † — crónicas de una mujer en llamas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #070404;
+      --bg-velvet: #120607;
+      --wine-deep: #2b0505;
+      --burgundy: #590913;
+      --crimson: #8a111e;
+      --gold: #c5a059;
+      --gold-bright: #e3c178;
+      --silver: #c9c5c2;
+      --text-parchment: #e6dfd9;
+    }
+
+    * {
+      box-sizing: border-box;
+      text-transform: lowercase;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-parchment);
+      font-family: 'EB Garamond', Georgia, serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(107, 15, 26, 0.24) 0%, transparent 55%),
+        radial-gradient(circle at 15% 40%, rgba(61, 8, 8, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(89, 9, 19, 0.18) 0%, transparent 50%);
+    }
+
+    .font-gothic {
+      font-family: 'UnifrakturMaguntia', cursive;
+    }
+
+    .font-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-body {
+      font-family: 'EB Garamond', Georgia, serif;
+    }
+
+    /* Grain & Velvet Texture Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070404;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4a0404;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8a111e;
+    }
+
+    /* Animations */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverseSlow {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes flicker {
+      0%, 100% { transform: scaleY(1) scaleX(1) rotate(-1deg); opacity: 0.95; }
+      25% { transform: scaleY(1.06) scaleX(0.95) rotate(1.5deg); opacity: 1; }
+      50% { transform: scaleY(0.94) scaleX(1.03) rotate(-0.5deg); opacity: 0.88; }
+      75% { transform: scaleY(1.04) scaleX(0.97) rotate(1deg); opacity: 0.98; }
+    }
+    @keyframes floatDust {
+      0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+      30% { opacity: 0.65; }
+      70% { opacity: 0.45; }
+      100% { transform: translateY(-90px) translateX(18px); opacity: 0; }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(197, 160, 89, 0.25)); }
+      50% { filter: drop-shadow(0 0 24px rgba(138, 17, 30, 0.55)); }
+    }
+
+    .animate-rosette {
+      animation: spinSlow 95s linear infinite;
+      transform-origin: center;
+    }
+    .animate-rosette-reverse {
+      animation: spinReverseSlow 65s linear infinite;
+      transform-origin: center;
+    }
+    .candle-flame {
+      animation: flicker 2.2s infinite ease-in-out;
+      transform-origin: bottom center;
+    }
+    .vinyl-spinning {
+      animation: spinSlow 4.5s linear infinite;
+    }
+
+    /* Gothic Arch & Glass */
+    .gothic-arch {
+      border-radius: 50% 50% 0.75rem 0.75rem / 32% 32% 0.75rem 0.75rem;
+      border: 1px solid rgba(197, 160, 89, 0.26);
+      background: linear-gradient(180deg, rgba(43, 5, 5, 0.55) 0%, rgba(12, 5, 6, 0.92) 100%);
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.85), 0 12px 32px rgba(0, 0, 0, 0.7);
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gothic-arch:hover {
+      border-color: rgba(227, 193, 120, 0.6);
+      box-shadow: inset 0 0 40px rgba(138, 17, 30, 0.45), 0 16px 40px rgba(107, 15, 26, 0.35);
+      transform: translateY(-4px);
+    }
+
+    .stained-glass-glow {
+      transition: filter 0.6s ease, opacity 0.6s ease;
+      filter: brightness(0.78) saturate(0.95);
+    }
+    .gothic-arch:hover .stained-glass-glow {
+      filter: brightness(1.18) saturate(1.25) drop-shadow(0 0 18px rgba(197, 160, 89, 0.4));
+    }
+
+    /* Velvet Card */
+    .velvet-card {
+      background: linear-gradient(145deg, rgba(28, 7, 9, 0.82), rgba(10, 4, 5, 0.95));
+      border: 1px solid rgba(197, 160, 89, 0.2);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+      transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .velvet-card:hover {
+      border-color: rgba(197, 160, 89, 0.48);
+      box-shadow: 0 14px 36px rgba(89, 9, 19, 0.35);
+    }
+
+    /* Polaroid tilt */
+    .polaroid-frame {
+      background: #140b0c;
+      border: 1px solid rgba(201, 197, 194, 0.22);
+      padding: 0.75rem 0.75rem 1.75rem 0.75rem;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.85);
+      transition: transform 0.4s ease, border-color 0.4s ease;
+    }
+    .polaroid-frame:hover {
+      transform: rotate(0deg) scale(1.03) !important;
+      border-color: rgba(197, 160, 89, 0.55);
+      z-index: 10;
+    }
+
+    /* Wax Seal */
+    .wax-seal {
+      background: radial-gradient(circle at 35% 30%, #9e1422 0%, #5c0610 60%, #2e0206 100%);
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.85),
+        inset 0 2px 5px rgba(255, 160, 160, 0.25),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.7);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+    }
+    .wax-seal:hover {
+      transform: scale(1.07);
+      box-shadow:
+        0 12px 28px rgba(138, 17, 30, 0.6),
+        inset 0 2px 6px rgba(255, 180, 180, 0.35);
+    }
+
+    /* Hide scrollbar for horizontal reel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Dark Gallery Frame for uploaded editorial photos */
+    .editorial-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0.85rem;
+      border: 1px solid rgba(197, 160, 89, 0.28);
+      background: #090506;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.85), 0 10px 25px rgba(0, 0, 0, 0.75);
+    }
+    .editorial-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+    }
+    .editorial-frame:hover img {
+      transform: scale(1.04);
+    }
+    /* Harmonize light-background garment cut-outs into dark cathedral palette */
+    .editorial-cutout {
+      background: radial-gradient(circle at center, #261a1c 0%, #0d0607 100%);
+    }
+    .editorial-cutout img {
+      object-fit: contain;
+      padding: 0.75rem;
+      filter: contrast(1.06) brightness(0.92);
+      mix-blend-mode: lighten;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#6b0f1a] selection:text-[#e3c178]">
+  <div class="film-grain"></div>
+  <div id="dust-container" class="fixed inset-0 pointer-events-none z-10 overflow-hidden"></div>
+
+  <!-- =========================================================
+       PANTALLA DE ENTRADA: LAS 4 PUERTAS DE LA CATEDRAL
+       ========================================================= -->
+  <div id="gate-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#060303] px-4 py-8 overflow-y-auto transition-opacity duration-1000">
+    <div class="w-full max-w-xl my-auto">
+      <!-- Cabecera del umbral -->
+      <div class="text-center mb-8">
+        <p class="text-xs tracking-[0.35em] text-[#c5a059]/80 mb-2">navidad 2026 · umbral</p>
+        <h1 class="font-gothic text-5xl sm:text-6xl text-[#e6dfd9] tracking-wide mb-2">mary †</h1>
+        <p class="font-title italic text-lg text-[#c9c5c2]/80">cuatro cerraduras de piedra, cera y celuloide</p>
+
+        <!-- Indicador de progreso de las 4 puertas -->
+        <div class="flex items-center justify-center gap-3 mt-5">
+          <span id="dot-1" class="w-3 h-3 rounded-full border border-[#c5a059] bg-[#c5a059] transition-all"></span>
+          <span class="w-6 h-[1px] bg-[#c5a059]/30"></span>
+          <span id="dot-2" class="w-3 h-3 rounded-full border border-[#c5a059]/40 bg-transparent transition-all"></span>
+          <span class="w-6 h-[1px] bg-[#c5a059]/30"></span>
+          <span id="dot-3" class="w-3 h-3 rounded-full border border-[#c5a059]/40 bg-transparent transition-all"></span>
+          <span class="w-6 h-[1px] bg-[#c5a059]/30"></span>
+          <span id="dot-4" class="w-3 h-3 rounded-full border border-[#c5a059]/40 bg-transparent transition-all"></span>
+        </div>
+      </div>
+
+      <!-- Contenedor de Puertas -->
+      <div class="velvet-card rounded-2xl p-6 sm:p-9 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#c5a059]/60 to-transparent"></div>
+
+        <!-- PUERTA 1: ENCENDER TRES VELAS -->
+        <div id="door-1" class="door-step text-center">
+          <span class="text-xs tracking-[0.28em] text-[#c5a059]">primera puerta · la vigilia</span>
+          <h2 class="font-title text-2xl sm:text-3xl text-[#e6dfd9] mt-2 mb-3">enciende los tres cirios para disipar la penumbra</h2>
+          <p class="text-sm text-[#c9c5c2]/75 mb-7 italic">toca cada mecha para despertar el fuego</p>
+
+          <div class="flex items-end justify-center gap-8 sm:gap-12 my-6 py-4">
+            <!-- Cirio 1 -->
+            <button type="button" onclick="lightCandle(0)" id="candle-btn-0" class="group flex flex-col items-center focus:outline-none p-2" aria-label="encender primer cirio">
+              <svg width="54" height="145" viewBox="0 0 54 145" class="overflow-visible">
+                <defs>
+                  <radialGradient id="glow-0" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#f5c96b" stop-opacity="0.75" />
+                    <stop offset="50%" stop-color="#8a111e" stop-opacity="0.25" />
+                    <stop offset="100%" stop-color="#8a111e" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <!-- Resplandor -->
+                <circle id="candle-glow-0" cx="27" cy="24" r="34" fill="url(#glow-0)" class="opacity-0 transition-opacity duration-700" />
+                <!-- Llama -->
+                <path id="candle-flame-0" d="M27 6 C33 17, 35 26, 27 33 C19 26, 21 17, 27 6 Z" fill="#f5c96b" class="candle-flame opacity-0 transition-opacity duration-500" />
+                <path id="candle-core-0" d="M27 14 C30 20, 31 25, 27 30 C23 25, 24 20, 27 14 Z" fill="#fff5d6" class="candle-flame opacity-0 transition-opacity duration-500" />
+                <!-- Mecha -->
+                <line x1="27" y1="32" x2="27" y2="41" stroke="#c5a059" stroke-width="2" />
+                <!-- Cuerpo del cirio -->
+                <rect x="15" y="41" width="24" height="92" rx="4" fill="#2b070b" stroke="#c5a059" stroke-opacity="0.35" />
+                <path d="M15 45 Q21 52 24 44 Q29 55 34 45 Q37 50 39 44 L39 58 Q33 52 28 60 Q21 50 15 57 Z" fill="#4a0910" />
+                <!-- Base -->
+                <rect x="9" y="133" width="36" height="6" rx="2" fill="#c5a059" fill-opacity="0.45" />
+              </svg>
+              <span id="candle-label-0" class="text-xs text-[#c9c5c2]/60 mt-2 group-hover:text-[#e3c178] transition-colors">apagado</span>
+            </button>
+
+            <!-- Cirio 2 (más alto) -->
+            <button type="button" onclick="lightCandle(1)" id="candle-btn-1" class="group flex flex-col items-center focus:outline-none p-2" aria-label="encender segundo cirio">
+              <svg width="54" height="168" viewBox="0 0 54 168" class="overflow-visible">
+                <defs>
+                  <radialGradient id="glow-1" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#f5c96b" stop-opacity="0.75" />
+                    <stop offset="50%" stop-color="#8a111e" stop-opacity="0.25" />
+                    <stop offset="100%" stop-color="#8a111e" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <circle id="candle-glow-1" cx="27" cy="24" r="36" fill="url(#glow-1)" class="opacity-0 transition-opacity duration-700" />
+                <path id="candle-flame-1" d="M27 6 C33 17, 35 26, 27 33 C19 26, 21 17, 27 6 Z" fill="#f5c96b" class="candle-flame opacity-0 transition-opacity duration-500" />
+                <path id="candle-core-1" d="M27 14 C30 20, 31 25, 27 30 C23 25, 24 20, 27 14 Z" fill="#fff5d6" class="candle-flame opacity-0 transition-opacity duration-500" />
+                <line x1="27" y1="32" x2="27" y2="41" stroke="#c5a059" stroke-width="2" />
+                <rect x="15" y="41" width="24" height="115" rx="4" fill="#36080d" stroke="#c5a059" stroke-opacity="0.4" />
+                <path d="M15 45 Q22 54 27 44 Q33 56 39 45 L39 62 Q31 53 24 63 Q19 52 15 59 Z" fill="#590913" />
+                <rect x="9" y="156" width="36" height="6" rx="2" fill="#c5a059" fill-opacity="0.5" />
+              </svg>
+              <span id="candle-label-1" class="text-xs text-[#c9c5c2]/60 mt-2 group-hover:text-[#e3c178] transition-colors">apagado</span>
+            </button>
+
+            <!-- Cirio 3 -->
+            <button type="button" onclick="lightCandle(2)" id="candle-btn-2" class="group flex flex-col items-center focus:outline-none p-2" aria-label="encender tercer cirio">
+              <svg width="54" height="145" viewBox="0 0 54 145" class="overflow-visible">
+                <defs>
+                  <radialGradient id="glow-2" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#f5c96b" stop-opacity="0.75" />
+                    <stop offset="50%" stop-color="#8a111e" stop-opacity="0.25" />
+                    <stop offset="100%" stop-color="#8a111e" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <circle id="candle-glow-2" cx="27" cy="24" r="34" fill="url(#glow-2)" class="opacity-0 transition-opacity duration-700" />
+                <path id="candle-flame-2" d="M27 6 C33 17, 35 26, 27 33 C19 26, 21 17, 27 6 Z" fill="#f5c96b" class="candle-flame opacity-0 transition-opacity duration-500" />
+                <path id="candle-core-2" d="M27 14 C30 20, 31 25, 27 30 C23 25, 24 20, 27 14 Z" fill="#fff5d6" class="candle-flame opacity-0 transition-opacity duration-500" />
+                <line x1="27" y1="32" x2="27" y2="41" stroke="#c5a059" stroke-width="2" />
+                <rect x="15" y="41" width="24" height="92" rx="4" fill="#2b070b" stroke="#c5a059" stroke-opacity="0.35" />
+                <path d="M15 45 Q21 52 24 44 Q29 55 34 45 Q37 50 39 44 L39 58 Q33 52 28 60 Q21 50 15 57 Z" fill="#4a0910" />
+                <rect x="9" y="133" width="36" height="6" rx="2" fill="#c5a059" fill-opacity="0.45" />
+              </svg>
+              <span id="candle-label-2" class="text-xs text-[#c9c5c2]/60 mt-2 group-hover:text-[#e3c178] transition-colors">apagado</span>
+            </button>
+          </div>
+          <p id="door-1-msg" class="text-sm text-[#e3c178] h-5 italic"></p>
+        </div>
+
+        <!-- PUERTA 2: SU CATEDRAL -->
+        <div id="door-2" class="door-step hidden text-center">
+          <span class="text-xs tracking-[0.28em] text-[#c5a059]">segunda puerta · la piedra</span>
+          <h2 class="font-title text-2xl sm:text-3xl text-[#e6dfd9] mt-2 mb-3">¿qué catedral gótica guarda tus plegarias de vitral y aguja?</h2>
+          <p class="text-sm text-[#c9c5c2]/75 mb-6 italic">elige el templo exacto</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+            <button type="button" onclick="checkDoor2(false, this)" class="p-4 rounded-xl border border-[#c5a059]/25 bg-[#120607] hover:border-[#c5a059]/60 transition-all text-sm">
+              <span class="block font-title text-lg text-[#e6dfd9]">notre-dame de chartres</span>
+              <span class="text-xs text-[#c9c5c2]/60">francia · azul cobalto</span>
+            </button>
+            <button type="button" onclick="checkDoor2(true, this)" class="p-4 rounded-xl border border-[#c5a059]/25 bg-[#120607] hover:border-[#c5a059]/60 transition-all text-sm">
+              <span class="block font-title text-lg text-[#e6dfd9]">catedral de san vito</span>
+              <span class="text-xs text-[#c9c5c2]/60">praga, república checa</span>
+            </button>
+            <button type="button" onclick="checkDoor2(false, this)" class="p-4 rounded-xl border border-[#c5a059]/25 bg-[#120607] hover:border-[#c5a059]/60 transition-all text-sm">
+              <span class="block font-title text-lg text-[#e6dfd9]">catedral de colonia</span>
+              <span class="text-xs text-[#c9c5c2]/60">alemania · piedra oscura</span>
+            </button>
+            <button type="button" onclick="checkDoor2(false, this)" class="p-4 rounded-xl border border-[#c5a059]/25 bg-[#120607] hover:border-[#c5a059]/60 transition-all text-sm">
+              <span class="block font-title text-lg text-[#e6dfd9]">duomo di milano</span>
+              <span class="text-xs text-[#c9c5c2]/60">italia · mármol blanco</span>
+            </button>
+          </div>
+          <p id="door-2-msg" class="text-sm text-[#d9777f] mt-4 min-h-[1.25rem] italic"></p>
+          <button type="button" id="bypass-2" onclick="advanceDoor(3)" class="hidden mt-3 text-xs tracking-widest text-[#c5a059] underline underline-offset-4 hover:text-[#e3c178]">déjame pasar</button>
+        </div>
+
+        <!-- PUERTA 3: SU DIRECTOR -->
+        <div id="door-3" class="door-step hidden text-center">
+          <span class="text-xs tracking-[0.28em] text-[#c5a059]">tercera puerta · el celuloide</span>
+          <h2 class="font-title text-2xl sm:text-3xl text-[#e6dfd9] mt-2 mb-3">¿quién filma el humo, los pasillos estrechos y el amor que llega tarde?</h2>
+          <p class="text-sm text-[#c9c5c2]/75 mb-6 italic">tu cineasta de cabecera</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+            <button type="button" onclick="checkDoor3(false, this)" class="p-4 rounded-xl border border-[#c5a059]/25 bg-[#120607] hover:border-[#c5a059]/60 transition-all text-sm">
+              <span class="block font-title text-lg text-[#e6dfd9]">michelangelo antonioni</span>
+              <span class="text-xs text-[#c9c5c2]/60">la incomunicación y el vacío</span>
+            </button>
+            <button type="button" onclick="checkDoor3(false, this)" class="p-4 rounded-xl border border-[#c5a059]/25 bg-[#120607] hover:border-[#c5a059]/60 transition-all text-sm">
+              <span class="block font-title text-lg text-[#e6dfd9]">ingmar bergman</span>
+              <span class="text-xs text-[#c9c5c2]/60">el silencio y la carne</span>
+            </button>
+            <button type="button" onclick="checkDoor3(true, this)" class="p-4 rounded-xl border border-[#c5a059]/25 bg-[#120607] hover:border-[#c5a059]/60 transition-all text-sm">
+              <span class="block font-title text-lg text-[#e6dfd9]">wong kar-wai</span>
+              <span class="text-xs text-[#c9c5c2]/60">neón, relojes y desencuentro</span>
+            </button>
+            <button type="button" onclick="checkDoor3(false, this)" class="p-4 rounded-xl border border-[#c5a059]/25 bg-[#120607] hover:border-[#c5a059]/60 transition-all text-sm">
+              <span class="block font-title text-lg text-[#e6dfd9]">krzysztof kieślowski</span>
+              <span class="text-xs text-[#c9c5c2]/60">azar, cristal y tres colores</span>
+            </button>
+          </div>
+          <p id="door-3-msg" class="text-sm text-[#d9777f] mt-4 min-h-[1.25rem] italic"></p>
+          <button type="button" id="bypass-3" onclick="advanceDoor(4)" class="hidden mt-3 text-xs tracking-widest text-[#c5a059] underline underline-offset-4 hover:text-[#e3c178]">déjame pasar</button>
+        </div>
+
+        <!-- PUERTA 4: SUS CINCO PELÍCULAS FAVORITAS -->
+        <div id="door-4" class="door-step hidden text-center">
+          <span class="text-xs tracking-[0.28em] text-[#c5a059]">cuarta puerta · el altar del cine</span>
+          <h2 class="font-title text-2xl sm:text-3xl text-[#e6dfd9] mt-2 mb-2">elige tus cinco películas sagradas</h2>
+          <p class="text-sm text-[#c9c5c2]/75 mb-5 italic">selecciona las cinco exactas para abrir la nave principal (<span id="selected-films-count">0</span>/5)</p>
+
+          <div id="door-4-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left mb-5">
+            <!-- Generado por JS -->
+          </div>
+
+          <button type="button" onclick="verifyDoor4()" class="px-7 py-2.5 rounded-full bg-[#590913] border border-[#c5a059]/60 text-[#e6dfd9] font-title text-lg hover:bg-[#780d1a] transition-all">
+            abrir el templo
+          </button>
+          <p id="door-4-msg" class="text-sm text-[#d9777f] mt-3 min-h-[1.25rem] italic"></p>
+          <button type="button" id="bypass-4" onclick="unlockSanctuary()" class="hidden mt-2 text-xs tracking-widest text-[#c5a059] underline underline-offset-4 hover:text-[#e3c178]">déjame pasar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NAVE PRINCIPAL: CONTENIDO DEL REGALO PARA MARY
+       ========================================================= -->
+  <div id="sanctuary-main" class="opacity-0 transition-opacity duration-1000">
+
+    <!-- 1. PORTADA "mary †" CON ROSETÓN ANIMADO -->
+    <header id="portada" class="relative min-h-screen flex flex-col items-center justify-center px-4 py-20 text-center overflow-hidden">
+      <!-- Rosetón Gótico SVG de Fondo -->
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-35">
+        <svg class="w-[540px] h-[540px] sm:w-[720px] sm:h-[720px] animate-rosette" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="200" cy="200" r="192" stroke="#c5a059" stroke-width="0.8" stroke-dasharray="4 4" />
+          <circle cx="200" cy="200" r="180" stroke="#8a111e" stroke-width="2" />
+          <circle cx="200" cy="200" r="145" stroke="#c5a059" stroke-width="1" />
+          <circle cx="200" cy="200" r="95" stroke="#8a111e" stroke-width="1.5" />
+          <circle cx="200" cy="200" r="42" stroke="#c5a059" stroke-width="1.2" />
+          <!-- Pétalos exteriores -->
+          <g stroke="#c5a059" stroke-width="0.9" opacity="0.85">
+            <path d="M200 20 C215 65, 215 95, 200 105 C185 95, 185 65, 200 20 Z" />
+            <path d="M200 380 C215 335, 215 305, 200 295 C185 305, 185 335, 200 380 Z" />
+            <path d="M20 200 C65 185, 95 185, 105 200 C95 215, 65 215, 20 200 Z" />
+            <path d="M380 200 C335 185, 305 185, 295 200 C305 215, 335 215, 380 200 Z" />
+            <path d="M73 73 C112 95, 132 115, 133 133 C115 132, 95 112, 73 73 Z" />
+            <path d="M327 327 C288 305, 268 285, 267 267 C285 268, 305 288, 327 327 Z" />
+            <path d="M327 73 C305 112, 285 132, 267 133 C268 115, 288 95, 327 73 Z" />
+            <path d="M73 327 C95 288, 115 268, 133 267 C132 285, 112 305, 73 327 Z" />
+          </g>
+          <!-- Tracería interna -->
+          <g stroke="#a81828" stroke-width="1">
+            <polygon points="200,55 325,272 75,272" fill="none" />
+            <polygon points="200,345 325,128 75,128" fill="none" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-2xl mx-auto">
+        <p class="text-xs tracking-[0.4em] text-[#c5a059] mb-4">navidad 2026 · un relicario hecho para ti</p>
+        <h1 class="font-gothic text-7xl sm:text-9xl text-[#e6dfd9] drop-shadow-[0_6px_28px_rgba(138,17,30,0.65)] mb-4">
+          mary †
+        </h1>
+        <p class="font-title italic text-2xl sm:text-3xl text-[#e3c178] mb-8">
+          “crónicas de una mujer en llamas”
+        </p>
+
+        <div class="space-y-2.5 text-base sm:text-lg text-[#c9c5c2]/90 max-w-lg mx-auto border-y border-[#c5a059]/25 py-6 px-4">
+          <p class="italic">“es un eros carsoniano, dulce y amargo”</p>
+          <p class="text-[#c5a059]/70 text-xs">✦</p>
+          <p class="italic">“corazones bermellones, explosión borgoña”</p>
+        </div>
+
+        <p class="mt-8 text-sm text-[#c9c5c2]/65 tracking-widest">
+          de piedra, de vino tinto y de celuloide · por juanma
+        </p>
+      </div>
+    </header>
+
+    <!-- 2. MENÚ DE NAVEGACIÓN STICKY -->
+    <nav class="sticky top-0 z-30 bg-[#070404]/90 backdrop-blur-md border-y border-[#c5a059]/20 py-3 px-4">
+      <div class="max-w-6xl mx-auto flex items-center gap-5 overflow-x-auto no-scrollbar text-xs sm:text-sm tracking-wider text-[#c9c5c2]">
+        <a href="#vitrales" class="hover:text-[#e3c178] whitespace-nowrap transition-colors">vitrales</a>
+        <a href="#wong-kar-wai" class="hover:text-[#e3c178] whitespace-nowrap transition-colors">pasillo wkw</a>
+        <a href="#oraculo-cine" class="hover:text-[#e3c178] whitespace-nowrap transition-colors">filmoteca</a>
+        <a href="#rostros" class="hover:text-[#e3c178] whitespace-nowrap transition-colors">rostros</a>
+        <a href="#altar" class="hover:text-[#e3c178] whitespace-nowrap transition-colors">altar</a>
+        <a href="#ophelia" class="hover:text-[#e3c178] whitespace-nowrap transition-colors">ophelia</a>
+        <a href="#escritores" class="hover:text-[#e3c178] whitespace-nowrap transition-colors">estantería</a>
+        <a href="#canciones" class="hover:text-[#e3c178] whitespace-nowrap transition-colors">canciones</a>
+        <a href="#vinilos" class="hover:text-[#e3c178] whitespace-nowrap transition-colors">vinilos</a>
+        <a href="#misal" class="hover:text-[#e3c178] whitespace-nowrap transition-colors">misal (44)</a>
+        <a href="#style" class="hover:text-[#e3c178] whitespace-nowrap transition-colors">style</a>
+        <a href="#relicario" class="hover:text-[#e3c178] whitespace-nowrap transition-colors">reliquias</a>
+        <a href="#salas" class="hover:text-[#e3c178] whitespace-nowrap transition-colors">salas</a>
+        <a href="#san-vito" class="hover:text-[#e3c178] whitespace-nowrap transition-colors">san vito</a>
+        <a href="#maracaibo" class="hover:text-[#e3c178] whitespace-nowrap transition-colors">maracaibo</a>
+        <a href="#barranquilla" class="hover:text-[#e3c178] whitespace-nowrap transition-colors">barranquilla</a>
+        <a href="#carta-lacre" class="text-[#e3c178] font-medium whitespace-nowrap">la carta †</a>
+      </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 space-y-28 sm:space-y-36 py-20">
+
+      <!-- 3. CINCO VITRALES (PELÍCULAS FAVORITAS) -->
+      <section id="vitrales" class="scroll-mt-20">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs tracking-[0.3em] text-[#c5a059]">i · la luz filtrada</span>
+          <h2 class="font-title text-4xl sm:text-5xl text-[#e6dfd9] mt-2 mb-3">cinco vitrales para cinco obsesiones</h2>
+          <p class="text-[#c9c5c2]/80 italic">el vidrio emplomado donde la sangre, la carne y el tiempo se vuelven color</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+          <!-- Vitral 1: Dead Ringers -->
+          <article class="gothic-arch p-5 flex flex-col items-center text-center">
+            <svg viewBox="0 0 160 230" class="w-full max-w-[150px] h-auto mb-4 stained-glass-glow">
+              <path d="M80 8 C135 45, 148 95, 148 220 L12 220 C12 95, 25 45, 80 8 Z" fill="#1c0407" stroke="#c5a059" stroke-width="2" />
+              <path d="M80 18 C122 50, 136 95, 136 210 L80 210 Z" fill="#6b0f1a" opacity="0.85" />
+              <path d="M80 18 C38 50, 24 95, 24 210 L80 210 Z" fill="#3a060c" opacity="0.9" />
+              <circle cx="80" cy="82" r="26" fill="#9e1422" stroke="#c5a059" stroke-width="1.5" />
+              <path d="M62 140 L80 112 L98 140 L80 195 Z" fill="#c5a059" opacity="0.35" stroke="#c5a059" />
+              <line x1="80" y1="12" x2="80" y2="218" stroke="#070404" stroke-width="2.5" />
+            </svg>
+            <h3 class="font-title text-xl text-[#e3c178]">dead ringers</h3>
+            <p class="text-xs text-[#c5a059]/80 mb-2">david cronenberg · 1988</p>
+            <p class="text-sm text-[#c9c5c2]/85 leading-relaxed">dos cuerpos idénticos partidos por el bisturí carmesí de lo inseparable.</p>
+          </article>
+
+          <!-- Vitral 2: La notte -->
+          <article class="gothic-arch p-5 flex flex-col items-center text-center">
+            <svg viewBox="0 0 160 230" class="w-full max-w-[150px] h-auto mb-4 stained-glass-glow">
+              <path d="M80 8 C135 45, 148 95, 148 220 L12 220 C12 95, 25 45, 80 8 Z" fill="#0f0d12" stroke="#c5a059" stroke-width="2" />
+              <circle cx="80" cy="78" r="34" fill="#2a2933" stroke="#c9c5c2" stroke-width="1.5" />
+              <path d="M80 44 A34 34 0 0 1 80 112 A24 34 0 0 0 80 44 Z" fill="#e6dfd9" opacity="0.8" />
+              <rect x="34" y="128" width="92" height="80" fill="#1d1b24" stroke="#c5a059" stroke-width="1" />
+              <line x1="34" y1="168" x2="126" y2="168" stroke="#c5a059" stroke-width="1" />
+              <line x1="80" y1="128" x2="80" y2="208" stroke="#c5a059" stroke-width="1" />
+            </svg>
+            <h3 class="font-title text-xl text-[#e3c178]">la notte</h3>
+            <p class="text-xs text-[#c5a059]/80 mb-2">michelangelo antonioni · 1961</p>
+            <p class="text-sm text-[#c9c5c2]/85 leading-relaxed">el alba blanca sobre el desencanto, cuando el silencio pesa más que la piel.</p>
+          </article>
+
+          <!-- Vitral 3: After Life -->
+          <article class="gothic-arch p-5 flex flex-col items-center text-center">
+            <svg viewBox="0 0 160 230" class="w-full max-w-[150px] h-auto mb-4 stained-glass-glow">
+              <path d="M80 8 C135 45, 148 95, 148 220 L12 220 C12 95, 25 45, 80 8 Z" fill="#1a120b" stroke="#c5a059" stroke-width="2" />
+              <circle cx="80" cy="85" r="38" fill="#5e4326" opacity="0.6" />
+              <circle cx="80" cy="85" r="22" fill="#e3c178" opacity="0.75" />
+              <path d="M28 145 L132 145 L120 210 L40 210 Z" fill="#3b2614" stroke="#c5a059" stroke-width="1.2" />
+              <path d="M80 20 L80 210 M24 115 L136 115" stroke="#070404" stroke-width="1.8" />
+            </svg>
+            <h3 class="font-title text-xl text-[#e3c178]">after life</h3>
+            <p class="text-xs text-[#c5a059]/80 mb-2">hirokazu koreeda · 1998</p>
+            <p class="text-sm text-[#c9c5c2]/85 leading-relaxed">elegir un solo recuerdo tibio para habitarlo por toda la eternidad.</p>
+          </article>
+
+          <!-- Vitral 4: Chungking Express -->
+          <article class="gothic-arch p-5 flex flex-col items-center text-center">
+            <svg viewBox="0 0 160 230" class="w-full max-w-[150px] h-auto mb-4 stained-glass-glow">
+              <path d="M80 8 C135 45, 148 95, 148 220 L12 220 C12 95, 25 45, 80 8 Z" fill="#0c1f1a" stroke="#c5a059" stroke-width="2" />
+              <path d="M80 18 L136 120 L80 212 L24 120 Z" fill="#145242" opacity="0.85" stroke="#c5a059" stroke-width="1.2" />
+              <circle cx="80" cy="115" r="28" fill="#9e1422" opacity="0.9" stroke="#e3c178" stroke-width="1.5" />
+              <path d="M80 96 L80 115 L93 122" stroke="#e6dfd9" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <h3 class="font-title text-xl text-[#e3c178]">chungking express</h3>
+            <p class="text-xs text-[#c5a059]/80 mb-2">wong kar-wai · 1994</p>
+            <p class="text-sm text-[#c9c5c2]/85 leading-relaxed">piña enlatada con fecha de caducidad y una canción que gira sin parar.</p>
+          </article>
+
+          <!-- Vitral 5: Lost Highway -->
+          <article class="gothic-arch p-5 flex flex-col items-center text-center">
+            <svg viewBox="0 0 160 230" class="w-full max-w-[150px] h-auto mb-4 stained-glass-glow">
+              <path d="M80 8 C135 45, 148 95, 148 220 L12 220 C12 95, 25 45, 80 8 Z" fill="#09050c" stroke="#c5a059" stroke-width="2" />
+              <path d="M72 70 L88 70 L135 215 L25 215 Z" fill="#1d0914" stroke="#8a111e" stroke-width="1.5" />
+              <line x1="80" y1="78" x2="80" y2="212" stroke="#e3c178" stroke-width="2.5" stroke-dasharray="10 8" />
+              <circle cx="80" cy="52" r="16" fill="#7a0c18" stroke="#c5a059" stroke-width="1.2" />
+            </svg>
+            <h3 class="font-title text-xl text-[#e3c178]">lost highway</h3>
+            <p class="text-xs text-[#c5a059]/80 mb-2">david lynch · 1997</p>
+            <p class="text-sm text-[#c9c5c2]/85 leading-relaxed">una cinta vhs bajo la puerta y una carretera nocturna que muerde su propia cola.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. PASILLO DE WONG KAR-WAI -->
+      <section id="wong-kar-wai" class="scroll-mt-20">
+        <div class="relative rounded-3xl overflow-hidden border border-[#8a111e]/50 bg-gradient-to-br from-[#2b0505] via-[#0c0608] to-[#081c17] p-8 sm:p-14 shadow-[0_20px_60px_rgba(107,15,26,0.35)]">
+          <!-- Cortinas y neón decorativo -->
+          <div class="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#590913]/45 to-transparent pointer-events-none"></div>
+          <div class="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#590913]/45 to-transparent pointer-events-none"></div>
+
+          <div class="max-w-3xl mx-auto text-center relative z-10">
+            <span class="text-xs tracking-[0.35em] text-[#e3c178]">ii · el pasillo rojo · 2046</span>
+            <h2 class="font-title text-4xl sm:text-5xl text-[#e6dfd9] mt-2 mb-6">donde el tiempo se detiene a fumar</h2>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center text-left mt-8">
+              <!-- Póster In the Mood for Love -->
+              <div class="md:col-span-5">
+                <div class="editorial-frame aspect-[2/3] max-w-[270px] mx-auto shadow-[0_14px_35px_rgba(0,0,0,0.9)]">
+                  <img
+                    src="WhatsApp Image 2026-12-08 at 6.14.16 PM (3).jpeg"
+                    alt="in the mood for love"
+                    onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center p-6 bg-gradient-to-b from-[#6b0f1a] to-[#1a0306] text-center\'><span class=\'font-title text-2xl text-[#e3c178]\'>花樣年華</span><span class=\'text-xs tracking-[0.25em] text-[#e6dfd9] mt-2\'>in the mood for love</span></div>'"
+                  />
+                  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#070404] via-[#070404]/75 to-transparent p-4">
+                    <p class="text-xs text-[#e3c178] italic">“secretos susurrados en pasillos rojos mientras el tiempo se niega a avanzar.”</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="md:col-span-7 space-y-4">
+                <div class="p-5 rounded-2xl bg-[#070404]/75 border border-[#8a111e]/40">
+                  <p class="text-xs text-[#e3c178] mb-2">in the mood for love · 2000</p>
+                  <p class="text-sm text-[#c9c5c2]/90 italic leading-relaxed">“el roce de un cheongsam en la escalera estrecha, un secreto susurrado al hueco de un muro de piedra.”</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-[#070404]/75 border border-[#1a5244]/50">
+                  <p class="text-xs text-[#7cc4b0] mb-2">fallen angels · 1995</p>
+                  <p class="text-sm text-[#c9c5c2]/90 italic leading-relaxed">“luces de neón verde sobre el asfalto mojado, la soledad compartida en una moto de madrugada.”</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-[#070404]/75 border border-[#c5a059]/35">
+                  <p class="text-xs text-[#e3c178] mb-2">2046 · habitación contigua</p>
+                  <p class="text-sm text-[#c9c5c2]/90 italic leading-relaxed">“todos los recuerdos están húmedos de lágrimas; el futuro es solo un tren hacia lo que nunca pudimos decir.”</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. PELÍCULAS CON SORTEO AL AZAR (LETTERBOXD) -->
+      <section id="oraculo-cine" class="scroll-mt-20">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs tracking-[0.3em] text-[#c5a059]">iii · el oráculo de n3cropsya</span>
+          <h2 class="font-title text-4xl sm:text-5xl text-[#e6dfd9] mt-2 mb-3">¿qué veremos esta noche?</h2>
+          <p class="text-[#c9c5c2]/80 italic">tu filmoteca de letterboxd invocada al azar</p>
+        </div>
+
+        <div class="velvet-card rounded-3xl p-8 sm:p-12 max-w-2xl mx-auto text-center">
+          <div id="film-oracle-result" class="min-h-[130px] flex flex-col items-center justify-center border border-[#c5a059]/20 rounded-2xl p-6 bg-[#070404]/80 mb-6">
+            <span class="text-xs tracking-widest text-[#c5a059]/70 mb-2">proyección elegida</span>
+            <h3 id="oracle-film-title" class="font-title text-3xl sm:text-4xl text-[#e3c178]">toca el proyectista</h3>
+            <p id="oracle-film-note" class="text-sm text-[#c9c5c2]/80 italic mt-2">veinticinco cintas aguardando en la oscuridad de la sala</p>
+          </div>
+
+          <button type="button" onclick="drawRandomFilm()" class="px-8 py-3 rounded-full bg-gradient-to-r from-[#4a0404] via-[#750c19] to-[#4a0404] border border-[#c5a059]/60 text-[#e6dfd9] font-title text-xl hover:border-[#e3c178] hover:shadow-[0_0_25px_rgba(138,17,30,0.6)] transition-all">
+            invocar película al azar ✧
+          </button>
+
+          <!-- Lista colapsable/visual de todas sus películas -->
+          <div class="mt-8 pt-6 border-t border-[#c5a059]/15">
+            <p class="text-xs text-[#c9c5c2]/60 mb-3">archivo completo de tu altar cinematográfico:</p>
+            <div id="letterboxd-pills" class="flex flex-wrap justify-center gap-2 text-xs text-[#c9c5c2]/80"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ROSTROS (ACTORES Y DIRECTORES) -->
+      <section id="rostros" class="scroll-mt-20">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs tracking-[0.3em] text-[#c5a059]">iv · la galería de sombras</span>
+          <h2 class="font-title text-4xl sm:text-5xl text-[#e6dfd9] mt-2 mb-3">rostros del celuloide</h2>
+          <p class="text-[#c9c5c2]/80 italic">miradas en plata y humo que habitan tu memoria</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <!-- Actores -->
+          <div class="velvet-card rounded-2xl p-6 sm:p-8">
+            <h3 class="font-title text-2xl text-[#e3c178] border-b border-[#c5a059]/25 pb-3 mb-5">los intérpretes</h3>
+            <ul class="space-y-4">
+              <li class="flex items-start justify-between gap-4 border-b border-white/5 pb-3">
+                <div>
+                  <span class="font-title text-xl text-[#e6dfd9]">louis garrel</span>
+                  <p class="text-xs text-[#c9c5c2]/75 italic">melancolía parisiense, cigarrillo entre los dedos y fiebre de mayo.</p>
+                </div>
+                <span class="text-[#c5a059] text-xs">†</span>
+              </li>
+              <li class="flex items-start justify-between gap-4 border-b border-white/5 pb-3">
+                <div>
+                  <span class="font-title text-xl text-[#e6dfd9]">eva green</span>
+                  <p class="text-xs text-[#c9c5c2]/75 italic">ojos ahumados de bruja victoriana, terciopelo oscuro y veneno dulce.</p>
+                </div>
+                <span class="text-[#c5a059] text-xs">†</span>
+              </li>
+              <li class="flex items-start justify-between gap-4 border-b border-white/5 pb-3">
+                <div>
+                  <span class="font-title text-xl text-[#e6dfd9]">maggie cheung</span>
+                  <p class="text-xs text-[#c9c5c2]/75 italic">la elegancia contenida del suspiro bajo la lluvia de hong kong.</p>
+                </div>
+                <span class="text-[#c5a059] text-xs">†</span>
+              </li>
+              <li class="flex items-start justify-between gap-4 border-b border-white/5 pb-3">
+                <div>
+                  <span class="font-title text-xl text-[#e6dfd9]">monica vitti</span>
+                  <p class="text-xs text-[#c9c5c2]/75 italic">la belleza rubia errando entre ruinas modernas y silencios largos.</p>
+                </div>
+                <span class="text-[#c5a059] text-xs">†</span>
+              </li>
+              <li class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="font-title text-xl text-[#e6dfd9]">mads mikkelsen</span>
+                  <p class="text-xs text-[#c9c5c2]/75 italic">filo aristocrático, copa de vino tinto y devoción estética.</p>
+                </div>
+                <span class="text-[#c5a059] text-xs">†</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Directores -->
+          <div class="velvet-card rounded-2xl p-6 sm:p-8">
+            <h3 class="font-title text-2xl text-[#e3c178] border-b border-[#c5a059]/25 pb-3 mb-5">los arquitectos</h3>
+            <ul class="space-y-4">
+              <li class="flex items-start justify-between gap-4 border-b border-white/5 pb-3">
+                <div>
+                  <span class="font-title text-xl text-[#e6dfd9]">wong kar-wai</span>
+                  <p class="text-xs text-[#c9c5c2]/75 italic">el poeta del reloj detenido y el deseo que roza sin tocarse.</p>
+                </div>
+                <span class="text-[#c5a059] text-xs">✧</span>
+              </li>
+              <li class="flex items-start justify-between gap-4 border-b border-white/5 pb-3">
+                <div>
+                  <span class="font-title text-xl text-[#e6dfd9]">david lynch</span>
+                  <p class="text-xs text-[#c9c5c2]/75 italic">cortinas de terciopelo rojo, electricidad nocturna y sueños que sangran.</p>
+                </div>
+                <span class="text-[#c5a059] text-xs">✧</span>
+              </li>
+              <li class="flex items-start justify-between gap-4 border-b border-white/5 pb-3">
+                <div>
+                  <span class="font-title text-xl text-[#e6dfd9]">david cronenberg</span>
+                  <p class="text-xs text-[#c9c5c2]/75 italic">la nueva carne, el metal sobre la piel y la mutación del deseo.</p>
+                </div>
+                <span class="text-[#c5a059] text-xs">✧</span>
+              </li>
+              <li class="flex items-start justify-between gap-4 border-b border-white/5 pb-3">
+                <div>
+                  <span class="font-title text-xl text-[#e6dfd9]">hirokazu koreeda</span>
+                  <p class="text-xs text-[#c9c5c2]/75 italic">la ternura silenciosa de los vínculos rotos y la luz de la tarde.</p>
+                </div>
+                <span class="text-[#c5a059] text-xs">✧</span>
+              </li>
+              <li class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="font-title text-xl text-[#e6dfd9]">chantal akerman</span>
+                  <p class="text-xs text-[#c9c5c2]/75 italic">el tiempo real de la habitación, la mirada femenina sin concesiones.</p>
+                </div>
+                <span class="text-[#c5a059] text-xs">✧</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. ALTAR (ARTISTAS) -->
+      <section id="altar" class="scroll-mt-20">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs tracking-[0.3em] text-[#c5a059]">v · santoral profano</span>
+          <h2 class="font-title text-4xl sm:text-5xl text-[#e6dfd9] mt-2 mb-3">altar de iconos</h2>
+          <p class="text-[#c9c5c2]/80 italic">quienes visten tu sombra y prestan su voz a tu fuego</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <div class="velvet-card rounded-2xl p-6 text-center flex flex-col justify-between">
+            <div>
+              <span class="text-xs text-[#c5a059]">alta costura oscura</span>
+              <h3 class="font-title text-2xl text-[#e6dfd9] mt-2 mb-3">alexander mcqueen</h3>
+              <p class="text-sm text-[#c9c5c2]/80 italic">romántico trágico, corsés de espina, encaje y belleza que hiere al mirarla.</p>
+            </div>
+            <div class="mt-4 text-[#8a111e] text-lg">❦</div>
+          </div>
+
+          <div class="velvet-card rounded-2xl p-6 text-center flex flex-col justify-between">
+            <div>
+              <span class="text-xs text-[#c5a059]">sombra de amberes</span>
+              <h3 class="font-title text-2xl text-[#e6dfd9] mt-2 mb-3">ann demeulemeester</h3>
+              <p class="text-sm text-[#c9c5c2]/80 italic">poesía andrógina, plumas negras, cuero suave y siluetas de caída líquida.</p>
+            </div>
+            <div class="mt-4 text-[#8a111e] text-lg">❦</div>
+          </div>
+
+          <div class="velvet-card rounded-2xl p-5 text-center flex flex-col justify-between">
+            <div>
+              <div class="editorial-frame aspect-square w-full mb-3.5">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.21 PM.jpeg"
+                  alt="gabriette con vestido negro y botines de tacón"
+                  onerror="this.parentElement.style.display='none'"
+                />
+              </div>
+              <span class="text-xs text-[#c5a059]">musa nocturna</span>
+              <h3 class="font-title text-2xl text-[#e6dfd9] mt-1.5 mb-2">gabriette</h3>
+              <p class="text-sm text-[#c9c5c2]/80 italic">cejas finas de los noventa, vestido negro ajustado y actitud de madrugada.</p>
+            </div>
+            <div class="mt-3 text-[#8a111e] text-lg">❦</div>
+          </div>
+
+          <div class="velvet-card rounded-2xl p-5 text-center flex flex-col justify-between">
+            <div>
+              <div class="editorial-frame aspect-square w-full mb-3.5">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.20 PM (3).jpeg"
+                  alt="pj harvey con guitarra eléctrica"
+                  onerror="this.parentElement.style.display='none'"
+                />
+              </div>
+              <span class="text-xs text-[#c5a059]">voz de relámpago</span>
+              <h3 class="font-title text-2xl text-[#e6dfd9] mt-1.5 mb-2">pj harvey</h3>
+              <p class="text-sm text-[#c9c5c2]/80 italic">guitarra cruda, confesiones sin anestesia y furia sagrada en cada verso.</p>
+            </div>
+            <div class="mt-3 text-[#8a111e] text-lg">❦</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. OPHELIA (MILLAIS) -->
+      <section id="ophelia" class="scroll-mt-20">
+        <div class="velvet-card rounded-3xl overflow-hidden border border-[#c5a059]/30">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+            <!-- Obra Ophelia de Millais con marco oscuro y dorado -->
+            <div class="lg:col-span-6 bg-gradient-to-b from-[#0b1a14] via-[#10261d] to-[#08120e] p-6 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden">
+              <div class="editorial-frame w-full aspect-[4/3] border-2 border-[#c5a059]/45 shadow-[0_16px_40px_rgba(0,0,0,0.9)]">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.15 PM (2).jpeg"
+                  alt="ophelia de john everett millais"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center bg-[#091712] text-[#e3c178] font-title italic text-2xl\'>ophelia · 1851</div>'"
+                />
+              </div>
+              <p class="text-xs text-[#c5a059]/85 italic mt-3 text-center">“flotar entre flores silvestres y agua fría hasta volverse canción.”</p>
+            </div>
+
+            <div class="lg:col-span-6 p-8 sm:p-12">
+              <span class="text-xs tracking-[0.3em] text-[#c5a059]">vi · el cuadro favorito</span>
+              <h2 class="font-title text-4xl text-[#e6dfd9] mt-2 mb-4">ophelia · john everett millais</h2>
+              <p class="text-base text-[#c9c5c2]/90 leading-relaxed mb-4 italic">
+                “su vestido pesado de brocado antiguo bebe el río mientras ella canta entre sauces, amapolas carmesí y violetas de fidelidad.”
+              </p>
+              <p class="text-sm text-[#c9c5c2]/75 leading-relaxed">
+                hay en tu sensibilidad esa misma entrega prerrafaelita: convertir la melancolía y el agua oscura en una belleza tan detenida que parece respirar todavía.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. ESTANTERÍA DE ESCRITORES -->
+      <section id="escritores" class="scroll-mt-20">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs tracking-[0.3em] text-[#c5a059]">vii · la biblioteca de sangre y tinta</span>
+          <h2 class="font-title text-4xl sm:text-5xl text-[#e6dfd9] mt-2 mb-3">estantería de escritores</h2>
+          <p class="text-[#c9c5c2]/80 italic">toca un lomo para abrir su murmullo</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Lomos de libros -->
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <button type="button" onclick="selectAuthor(0)" class="author-spine text-left p-4 rounded-xl bg-[#2b0505] border border-[#c5a059]/40 hover:border-[#e3c178] transition-all flex items-center justify-between">
+              <span class="font-title text-xl text-[#e6dfd9]">mariana enriquez</span>
+              <span class="text-xs text-[#c5a059]">buenos aires</span>
+            </button>
+            <button type="button" onclick="selectAuthor(1)" class="author-spine text-left p-4 rounded-xl bg-[#1a0508] border border-[#c5a059]/25 hover:border-[#e3c178] transition-all flex items-center justify-between">
+              <span class="font-title text-xl text-[#e6dfd9]">mónica ojeda</span>
+              <span class="text-xs text-[#c5a059]">guayaquil</span>
+            </button>
+            <button type="button" onclick="selectAuthor(2)" class="author-spine text-left p-4 rounded-xl bg-[#1a0508] border border-[#c5a059]/25 hover:border-[#e3c178] transition-all flex items-center justify-between">
+              <span class="font-title text-xl text-[#e6dfd9]">arthur rimbaud</span>
+              <span class="text-xs text-[#c5a059]">charleville</span>
+            </button>
+            <button type="button" onclick="selectAuthor(3)" class="author-spine text-left p-4 rounded-xl bg-[#1a0508] border border-[#c5a059]/25 hover:border-[#e3c178] transition-all flex items-center justify-between">
+              <span class="font-title text-xl text-[#e6dfd9]">clarice lispector</span>
+              <span class="text-xs text-[#c5a059]">río de janeiro</span>
+            </button>
+            <button type="button" onclick="selectAuthor(4)" class="author-spine text-left p-4 rounded-xl bg-[#1a0508] border border-[#c5a059]/25 hover:border-[#e3c178] transition-all flex items-center justify-between">
+              <span class="font-title text-xl text-[#e6dfd9]">maría fernanda ampuero</span>
+              <span class="text-xs text-[#c5a059]">ecuador</span>
+            </button>
+          </div>
+
+          <!-- Página abierta -->
+          <div class="lg:col-span-7 velvet-card rounded-2xl p-8 sm:p-10 flex flex-col justify-center">
+            <span id="author-tag" class="text-xs tracking-[0.25em] text-[#c5a059] mb-2">nuestra parte de noche · terror gótico</span>
+            <h3 id="author-name" class="font-title text-3xl sm:text-4xl text-[#e3c178] mb-5">mariana enriquez</h3>
+            <blockquote id="author-quote" class="font-body italic text-xl sm:text-2xl text-[#e6dfd9] leading-relaxed border-l-2 border-[#8a111e] pl-5 mb-5">
+              “la oscuridad no es ausencia de luz: es una materia viva que se pega a los huesos cuando nadie mira.”
+            </blockquote>
+            <p id="author-desc" class="text-sm text-[#c9c5c2]/80 leading-relaxed">
+              el ritual, el humo del cigarrillo en el cementerio, la adolescencia rabiosa y lo sagrado mezclado con el barro y la sangre.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. CANCIONES CON ENLACE DE BÚSQUEDA EN SPOTIFY -->
+      <section id="canciones" class="scroll-mt-20">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs tracking-[0.3em] text-[#c5a059]">viii · liturgia sonora</span>
+          <h2 class="font-title text-4xl sm:text-5xl text-[#e6dfd9] mt-2 mb-3">cinco himnos de penumbra</h2>
+          <p class="text-[#c9c5c2]/80 italic">toca cualquier canción para invocarla directo en spotify</p>
+        </div>
+
+        <div class="space-y-3 max-w-3xl mx-auto">
+          <a href="https://open.spotify.com/search/When%20Love%20and%20Death%20Embrace%20HIM" target="_blank" rel="noopener noreferrer" class="velvet-card rounded-2xl p-5 flex items-center justify-between gap-4 group">
+            <div>
+              <h3 class="font-title text-2xl text-[#e6dfd9] group-hover:text-[#e3c178] transition-colors">when love and death embrace</h3>
+              <p class="text-sm text-[#c9c5c2]/75">him · <span class="italic">un abrazo fúnebre donde el amor y la muerte son la misma copa</span></p>
+            </div>
+            <span class="px-4 py-1.5 rounded-full border border-[#c5a059]/40 text-xs text-[#e3c178] group-hover:bg-[#590913] transition-all shrink-0">escuchar ↗</span>
+          </a>
+
+          <a href="https://open.spotify.com/search/Strangers%20Ethel%20Cain" target="_blank" rel="noopener noreferrer" class="velvet-card rounded-2xl p-5 flex items-center justify-between gap-4 group">
+            <div>
+              <h3 class="font-title text-2xl text-[#e6dfd9] group-hover:text-[#e3c178] transition-colors">strangers</h3>
+              <p class="text-sm text-[#c9c5c2]/75">ethel cain · <span class="italic">devoción gótica del sur, carne ofrecida en el altar del recuerdo</span></p>
+            </div>
+            <span class="px-4 py-1.5 rounded-full border border-[#c5a059]/40 text-xs text-[#e3c178] group-hover:bg-[#590913] transition-all shrink-0">escuchar ↗</span>
+          </a>
+
+          <a href="https://open.spotify.com/search/Do%20You%20Love%20Me%20Nick%20Cave" target="_blank" rel="noopener noreferrer" class="velvet-card rounded-2xl p-5 flex items-center justify-between gap-4 group">
+            <div>
+              <h3 class="font-title text-2xl text-[#e6dfd9] group-hover:text-[#e3c178] transition-colors">do you love me?</h3>
+              <p class="text-sm text-[#c9c5c2]/75">nick cave & the bad seeds · <span class="italic">campanas oscuras, obsesión religiosa y lluvia sobre el abrigo negro</span></p>
+            </div>
+            <span class="px-4 py-1.5 rounded-full border border-[#c5a059]/40 text-xs text-[#e3c178] group-hover:bg-[#590913] transition-all shrink-0">escuchar ↗</span>
+          </a>
+
+          <a href="https://open.spotify.com/search/Is%20It%20Really%20You%20Loathe" target="_blank" rel="noopener noreferrer" class="velvet-card rounded-2xl p-5 flex items-center justify-between gap-4 group">
+            <div>
+              <h3 class="font-title text-2xl text-[#e6dfd9] group-hover:text-[#e3c178] transition-colors">is it really you?</h3>
+              <p class="text-sm text-[#c9c5c2]/75">loathe · <span class="italic">ingravidez etérea entre muros de distorsión y ternura</span></p>
+            </div>
+            <span class="px-4 py-1.5 rounded-full border border-[#c5a059]/40 text-xs text-[#e3c178] group-hover:bg-[#590913] transition-all shrink-0">escuchar ↗</span>
+          </a>
+
+          <a href="https://open.spotify.com/search/Silver%20Bleed" target="_blank" rel="noopener noreferrer" class="velvet-card rounded-2xl p-5 flex items-center justify-between gap-4 group">
+            <div>
+              <h3 class="font-title text-2xl text-[#e6dfd9] group-hover:text-[#e3c178] transition-colors">silver</h3>
+              <p class="text-sm text-[#c9c5c2]/75">bleed · <span class="italic">brillo metálico de los noventa cortando la madrugada</span></p>
+            </div>
+            <span class="px-4 py-1.5 rounded-full border border-[#c5a059]/40 text-xs text-[#e3c178] group-hover:bg-[#590913] transition-all shrink-0">escuchar ↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 11. COLECCIÓN DE VINILOS QUE GIRAN AL TOCARLOS -->
+      <section id="vinilos" class="scroll-mt-20">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs tracking-[0.3em] text-[#c5a059]">ix · surcos en la oscuridad</span>
+          <h2 class="font-title text-4xl sm:text-5xl text-[#e6dfd9] mt-2 mb-3">colección de vinilos</h2>
+          <p class="text-[#c9c5c2]/80 italic">toca cualquier disco para ponerlo a girar sobre el plato</p>
+        </div>
+
+        <div id="vinyls-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Renderizado por JS -->
+        </div>
+      </section>
+
+      <!-- 12. MISAL DE PLAYLISTS (44 CON SORTEO AL AZAR) -->
+      <section id="misal" class="scroll-mt-20">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs tracking-[0.3em] text-[#c5a059]">x · cuarenta y cuatro salmos</span>
+          <h2 class="font-title text-4xl sm:text-5xl text-[#e6dfd9] mt-2 mb-3">el misal de tus playlists</h2>
+          <p class="text-[#c9c5c2]/80 italic">tus cuarenta y cuatro mundos sonoros ordenados como oraciones</p>
+        </div>
+
+        <div class="velvet-card rounded-3xl p-6 sm:p-10">
+          <!-- Oráculo de playlist al azar -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#070404]/85 border border-[#c5a059]/30 rounded-2xl p-5 mb-6">
+            <div class="text-center sm:text-left">
+              <span class="text-xs text-[#c5a059] tracking-widest">salmo invocado al azar</span>
+              <p id="random-playlist-name" class="font-title text-2xl text-[#e3c178] mt-1">“la represión es una madre que devora”</p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <button type="button" onclick="drawRandomPlaylist()" class="px-5 py-2 rounded-full bg-[#590913] border border-[#c5a059]/60 text-xs sm:text-sm text-[#e6dfd9] hover:bg-[#780d1a] transition-all">
+                abrir misal al azar ✧
+              </button>
+              <a id="random-playlist-link" href="https://open.spotify.com/playlist/2SI8yBNigUHwvXfampxWsP?si=2d59c832152d41e8" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-[#c5a059]/35 text-xs text-[#c9c5c2] hover:text-[#e3c178] transition-all">
+                abrir en spotify ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Buscador -->
+          <div class="mb-5">
+            <input type="text" id="playlist-search" oninput="filterPlaylists()" placeholder="filtrar entre tus 44 playlists..." class="w-full px-4 py-2.5 rounded-xl bg-[#070404] border border-[#c5a059]/25 text-sm text-[#e6dfd9] placeholder-[#c9c5c2]/40 focus:outline-none focus:border-[#c5a059]" />
+          </div>
+
+          <!-- Lista numerada -->
+          <div id="playlists-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[420px] overflow-y-auto pr-2">
+            <!-- Generado por JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. STYLE (PALETA Y PRENDAS) -->
+      <section id="style" class="scroll-mt-20">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs tracking-[0.3em] text-[#c5a059]">xi · armadura de terciopelo</span>
+          <h2 class="font-title text-4xl sm:text-5xl text-[#e6dfd9] mt-2 mb-3">tu estética y tus texturas</h2>
+          <p class="text-[#c9c5c2]/80 italic">gótico victoriano y romántico hecho piel</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Paleta de colores -->
+          <div class="lg:col-span-5 velvet-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <h3 class="font-title text-2xl text-[#e3c178] mb-5">paleta de catedral</h3>
+              <div class="space-y-4">
+                <div class="flex items-center gap-4">
+                  <span class="w-11 h-11 rounded-full bg-[#070404] border border-[#c5a059]/50 shrink-0"></span>
+                  <div>
+                    <p class="font-title text-lg text-[#e6dfd9]">negro abisal</p>
+                    <p class="text-xs text-[#c9c5c2]/70">la noche cerrada del encaje y el cuero</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-4">
+                  <span class="w-11 h-11 rounded-full bg-[#4a0404] border border-[#c5a059]/50 shrink-0"></span>
+                  <div>
+                    <p class="font-title text-lg text-[#e6dfd9]">vinotinto profundo</p>
+                    <p class="text-xs text-[#c9c5c2]/70">el fondo de la copa y los labios marcados</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-4">
+                  <span class="w-11 h-11 rounded-full bg-[#7a0c18] border border-[#c5a059]/50 shrink-0"></span>
+                  <div>
+                    <p class="font-title text-lg text-[#e6dfd9]">borgoña bermellón</p>
+                    <p class="text-xs text-[#c9c5c2]/70">corazones bermellones, explosión borgoña</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-4">
+                  <span class="w-11 h-11 rounded-full bg-[#c9c5c2] border border-[#c5a059]/50 shrink-0"></span>
+                  <div>
+                    <p class="font-title text-lg text-[#e6dfd9]">plata relicario</p>
+                    <p class="text-xs text-[#c9c5c2]/70">cadenas frías, anillos y cruces sobre el cuello</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prendas y piezas -->
+          <div class="lg:col-span-7 velvet-card rounded-2xl p-6 sm:p-8">
+            <h3 class="font-title text-2xl text-[#e3c178] mb-5">las piezas de tu armario</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+              <div class="p-3.5 rounded-xl bg-[#070404]/75 border border-[#c5a059]/20">
+                <span class="block text-[#e3c178] font-title text-lg">encaje negro</span>
+                <span class="text-xs text-[#c9c5c2]/70">trama delicada que sugiere la piel</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#070404]/75 border border-[#c5a059]/20">
+                <span class="block text-[#e3c178] font-title text-lg">cuero</span>
+                <span class="text-xs text-[#c9c5c2]/70">chaquetas con peso y filo nocturno</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#070404]/75 border border-[#c5a059]/20">
+                <span class="block text-[#e3c178] font-title text-lg">transparencias y tul</span>
+                <span class="text-xs text-[#c9c5c2]/70">niebla ligera sobre los hombros</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#070404]/75 border border-[#c5a059]/20">
+                <span class="block text-[#e3c178] font-title text-lg">volados y capas</span>
+                <span class="text-xs text-[#c9c5c2]/70">movimiento dramático de época</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#070404]/75 border border-[#c5a059]/20">
+                <span class="block text-[#e3c178] font-title text-lg">botas y stilettos</span>
+                <span class="text-xs text-[#c9c5c2]/70">paso firme y tacón afilado</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#070404]/75 border border-[#c5a059]/20">
+                <span class="block text-[#e3c178] font-title text-lg">cruces y gafas</span>
+                <span class="text-xs text-[#c9c5c2]/70">cadenas de plata y lentes oscuros</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14. COSAS QUE AMA -->
+      <section id="relicario" class="scroll-mt-20">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs tracking-[0.3em] text-[#c5a059]">xii · inventario de devociones</span>
+          <h2 class="font-title text-4xl sm:text-5xl text-[#e6dfd9] mt-2 mb-3">cosas que amas</h2>
+          <p class="text-[#c9c5c2]/80 italic">pequeños fetiches de sangre, humo y plata</p>
+        </div>
+
+        <div id="loved-things-grid" class="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
+          <!-- Renderizado por JS -->
+        </div>
+      </section>
+
+      <!-- 15. TRES SALAS DE COMPOSICIONES VISUALES (RELIQUIAS, ARMARIO, ESPEJOS Y PANTALLAS) -->
+      <section id="salas" class="scroll-mt-20 space-y-20">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="text-xs tracking-[0.3em] text-[#c5a059]">xiii · tres cámaras de atmósfera</span>
+          <h2 class="font-title text-4xl sm:text-5xl text-[#e6dfd9] mt-2 mb-3">galería de ambiente</h2>
+          <p class="text-[#c9c5c2]/80 italic">estampas visuales de tu universo sin una sola sombra accidental</p>
+        </div>
+
+        <!-- SALA 1: RELIQUIAS EN ARCOS -->
+        <div>
+          <h3 class="font-title text-2xl text-[#e3c178] mb-6 text-center">sala primera · reliquias en arcos</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Reliquia 1: Corazón sagrado dorado atravesado por siete dagas -->
+            <div class="gothic-arch p-5 text-center flex flex-col justify-between">
+              <div class="editorial-frame aspect-square w-full max-w-[220px] mx-auto mb-4 bg-black">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.16 PM.jpeg"
+                  alt="corazón sagrado atravesado por siete dagas"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center text-4xl text-[#e3c178]\'>♡†</div>'"
+                />
+              </div>
+              <div>
+                <p class="font-title text-lg text-[#e6dfd9] mb-1">corazón y siete dagas</p>
+                <p class="text-xs sm:text-sm text-[#c9c5c2]/80 italic">“un corazón de oro herido por siete filos que sigue ardiendo en devoción.”</p>
+              </div>
+            </div>
+
+            <!-- Reliquia 2: Botella de Chianti rota y vino derramado -->
+            <div class="gothic-arch p-5 text-center flex flex-col justify-between">
+              <div class="editorial-frame aspect-square w-full max-w-[220px] mx-auto mb-4">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.19 PM.jpeg"
+                  alt="botella de vino tinto rota y derramada"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center text-3xl text-[#8a111e]\'>🍷</div>'"
+                />
+              </div>
+              <div>
+                <p class="font-title text-lg text-[#e6dfd9] mb-1">chianti derramado</p>
+                <p class="text-xs sm:text-sm text-[#c9c5c2]/80 italic">“cristal roto sobre la piedra y un río vinotinto que sangra despacio.”</p>
+              </div>
+            </div>
+
+            <!-- Reliquia 3: Labiales borgoña y vinotinto -->
+            <div class="gothic-arch p-5 text-center flex flex-col justify-between">
+              <div class="editorial-frame aspect-square w-full max-w-[220px] mx-auto mb-4">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.21 PM (2).jpeg"
+                  alt="colección de labiales borgoña y vinotinto"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center text-3xl text-[#9e1422]\'>💋</div>'"
+                />
+              </div>
+              <div>
+                <p class="font-title text-lg text-[#e6dfd9] mb-1">pigmento borgoña</p>
+                <p class="text-xs sm:text-sm text-[#c9c5c2]/80 italic">“barras color sangre seca listas para dejar su firma en cada copa.”</p>
+              </div>
+            </div>
+
+            <!-- Reliquia 4: Botas negras altas con suela roja labrada y cruz dorada -->
+            <div class="gothic-arch p-5 text-center flex flex-col justify-between">
+              <div class="editorial-frame aspect-square w-full max-w-[220px] mx-auto mb-4">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.19 PM (1).jpeg"
+                  alt="botas negras de tacón aguja con cruz dorada"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center text-3xl text-[#e3c178]\'>†</div>'"
+                />
+              </div>
+              <div>
+                <p class="font-title text-lg text-[#e6dfd9] mb-1">tacón aguja y cruz oculta</p>
+                <p class="text-xs sm:text-sm text-[#c9c5c2]/80 italic">“pasos afilados sobre la noche y una cruz dorada escondida bajo la suela carmesí.”</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SALA 2: EL ARMARIO EN CARRETE DESLIZABLE -->
+        <div>
+          <h3 class="font-title text-2xl text-[#e3c178] mb-2 text-center">sala segunda · el armario en carrete</h3>
+          <p class="text-xs text-[#c9c5c2]/65 text-center mb-6 italic">desliza horizontalmente para recorrer las siluetas y texturas</p>
+          <div class="flex gap-5 overflow-x-auto pb-4 px-2 snap-x">
+            <!-- Prenda 0: Vestido lencero negro asimétrico con encaje plateado/blanco -->
+            <div class="min-w-[265px] sm:min-w-[295px] snap-center velvet-card rounded-2xl p-5 flex flex-col justify-between">
+              <div class="editorial-frame editorial-cutout h-72 mb-4">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.21 PM (4).jpeg"
+                  alt="vestido negro lencero asimétrico con encaje"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center font-title italic text-2xl text-[#e3c178]\'>encaje y seda</div>'"
+                />
+              </div>
+              <p class="text-sm text-[#c9c5c2]/90 italic">“satén negro cortado al sesgo y encaje antiguo besando el borde de la piel.”</p>
+            </div>
+
+            <!-- Prenda 1: Pasarela vestido largo negro de satén, gargantilla y cruz -->
+            <div class="min-w-[265px] sm:min-w-[295px] snap-center velvet-card rounded-2xl p-5 flex flex-col justify-between">
+              <div class="editorial-frame h-72 mb-4">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.18 PM.jpeg"
+                  alt="vestido negro de satén con gargantilla y cruz"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center font-title italic text-2xl text-[#e3c178]\'>seda & cruz</div>'"
+                />
+              </div>
+              <p class="text-sm text-[#c9c5c2]/90 italic">“la seda negra que cae como noche líquida y una cruz oscura descansando sobre el pecho.”</p>
+            </div>
+
+            <!-- Prenda 2: Pasarela vestido blanco bajo lluvia con corona de espinas -->
+            <div class="min-w-[265px] sm:min-w-[295px] snap-center velvet-card rounded-2xl p-5 flex flex-col justify-between">
+              <div class="editorial-frame h-72 mb-4">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.21 PM (3).jpeg"
+                  alt="vestido translúcido bajo la lluvia con corona de espinas"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center font-title italic text-2xl text-[#e3c178]\'>lluvia y espinas</div>'"
+                />
+              </div>
+              <p class="text-sm text-[#c9c5c2]/90 italic">“corona de espinas y gasa empapada bajo el diluvio, puro dramatismo sagrado.”</p>
+            </div>
+
+            <!-- Prenda 3: Conjunto total black de abrigo largo, guantes y cuero -->
+            <div class="min-w-[265px] sm:min-w-[295px] snap-center velvet-card rounded-2xl p-5 flex flex-col justify-between">
+              <div class="editorial-frame h-72 mb-4">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.19 PM (2).jpeg"
+                  alt="abrigo negro largo, guantes y pantalones de cuero"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center font-title italic text-2xl text-[#e3c178]\'>armadura negra</div>'"
+                />
+              </div>
+              <p class="text-sm text-[#c9c5c2]/90 italic">“guantes de piel, abrigo hasta los tobillos y cuero que respira en la penumbra.”</p>
+            </div>
+
+            <!-- Prenda 4: Stilettos negros de charol pisando charcos de lluvia -->
+            <div class="min-w-[265px] sm:min-w-[295px] snap-center velvet-card rounded-2xl p-5 flex flex-col justify-between">
+              <div class="editorial-frame h-72 mb-4">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.20 PM (2).jpeg"
+                  alt="stilettos negros con suela roja bajo la lluvia"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center font-title italic text-2xl text-[#e3c178]\'>charol y lluvia</div>'"
+                />
+              </div>
+              <p class="text-sm text-[#c9c5c2]/90 italic">“medias veladas y stilettos de charol rompiendo los charcos de la madrugada.”</p>
+            </div>
+
+            <!-- Prenda 5: Pasarela sastre gris a rayas, blusa de volados y cintas sueltas -->
+            <div class="min-w-[265px] sm:min-w-[295px] snap-center velvet-card rounded-2xl p-5 flex flex-col justify-between">
+              <div class="editorial-frame h-72 mb-4">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.18 PM (1).jpeg"
+                  alt="sastrería gótica con volados y cintas"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center font-title italic text-2xl text-[#e3c178]\'>cintas negras</div>'"
+                />
+              </div>
+              <p class="text-sm text-[#c9c5c2]/90 italic">“cintas negras sueltas al viento y sastrería sombría que corta la penumbra.”</p>
+            </div>
+
+            <!-- Prenda 6: Blusa asimétrica negra de tul transparente drapeado -->
+            <div class="min-w-[265px] sm:min-w-[295px] snap-center velvet-card rounded-2xl p-5 flex flex-col justify-between">
+              <div class="editorial-frame editorial-cutout h-72 mb-4">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.15 PM (1).jpeg"
+                  alt="blusa asimétrica de tul negro transparente"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center font-title italic text-2xl text-[#e3c178]\'>tul y sombra</div>'"
+                />
+              </div>
+              <p class="text-sm text-[#c9c5c2]/90 italic">“el tul drapeado como humo oscuro envolviendo los hombros desnudos.”</p>
+            </div>
+
+            <!-- Prenda 7: Pantalón acampanado de cuero negro drapeado -->
+            <div class="min-w-[265px] sm:min-w-[295px] snap-center velvet-card rounded-2xl p-5 flex flex-col justify-between">
+              <div class="editorial-frame editorial-cutout h-72 mb-4">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.15 PM.jpeg"
+                  alt="pantalón acampanado de cuero negro"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center font-title italic text-2xl text-[#e3c178]\'>cuero negro</div>'"
+                />
+              </div>
+              <p class="text-sm text-[#c9c5c2]/90 italic">“cuero negro esculpido que abraza la sombra en cada paso.”</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SALA 3: ESPEJOS Y PANTALLAS EN POLAROIDS LADEADAS -->
+        <div>
+          <h3 class="font-title text-2xl text-[#e3c178] mb-8 text-center">sala tercera · espejos y pantallas</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 px-2">
+            <!-- Polaroid 1: Crash (Criterion, 1996, David Cronenberg) -->
+            <div class="polaroid-frame rounded-lg -rotate-2">
+              <div class="editorial-frame aspect-[3/4] rounded">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.16 PM (2).jpeg"
+                  alt="crash de david cronenberg"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center bg-[#120607] font-title text-2xl text-[#e6dfd9]\'>crash · 1996</div>'"
+                />
+              </div>
+              <p class="text-xs text-[#c9c5c2]/85 italic mt-3 text-center">“metal torcido, cicatrices tibias y el deseo chocando contra el cromo.”</p>
+            </div>
+
+            <!-- Polaroid 2: Dead Ringers (David Cronenberg) -->
+            <div class="polaroid-frame rounded-lg rotate-2">
+              <div class="editorial-frame aspect-[3/4] rounded">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.16 PM (1).jpeg"
+                  alt="dead ringers de david cronenberg"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center bg-[#090506] font-title text-2xl text-[#9e1422]\'>dead ringers</div>'"
+                />
+              </div>
+              <p class="text-xs text-[#c9c5c2]/85 italic mt-3 text-center">“dos rostros idénticos partidos por el mismo bisturí carmesí.”</p>
+            </div>
+
+            <!-- Polaroid 3: Videodrome (David Cronenberg - To become the new flesh) -->
+            <div class="polaroid-frame rounded-lg -rotate-1 flex flex-col justify-between">
+              <div class="editorial-frame aspect-[3/4] rounded">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.20 PM.jpeg"
+                  alt="videodrome to become the new flesh"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center bg-[#1a0407] font-title italic text-xl text-[#e3c178] p-3 text-center\'>videodrome · new flesh</div>'"
+                />
+              </div>
+              <p class="text-xs text-[#c9c5c2]/85 italic mt-3 text-center">“para volverse la nueva carne primero hay que matar la carne vieja.”</p>
+            </div>
+
+            <!-- Polaroid 4: Eyes Wide Shut (Kubrick hallway) -->
+            <div class="polaroid-frame rounded-lg rotate-3 flex flex-col justify-between">
+              <div class="editorial-frame aspect-[3/4] rounded">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.20 PM (1).jpeg"
+                  alt="eyes wide shut pasillo dorado"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center bg-[#1c130a] font-title italic text-xl text-[#e3c178] p-3 text-center\'>eyes wide shut</div>'"
+                />
+              </div>
+              <p class="text-xs text-[#c9c5c2]/85 italic mt-3 text-center">“pasillos dorados, terciopelo nocturno y secretos murmurados al oído.”</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 16. SAN VITO DE PRAGA -->
+      <section id="san-vito" class="scroll-mt-20">
+        <div class="velvet-card rounded-3xl p-8 sm:p-12 border border-[#c5a059]/30">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 flex flex-col items-center">
+              <div class="editorial-frame aspect-[3/4] w-full max-w-[290px] border-2 border-[#c5a059]/45 shadow-[0_18px_42px_rgba(0,0,0,0.92)]">
+                <img
+                  src="WhatsApp Image 2026-12-08 at 6.14.21 PM (1).jpeg"
+                  alt="catedral de san vito de noche en praga"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center bg-[#0b0608] font-title italic text-2xl text-[#e3c178]\'>san vito · praga</div>'"
+                />
+              </div>
+              <p class="text-xs text-[#c5a059]/85 italic mt-3 text-center">“piedra negra y rosetón encendido contra el cielo helado de bohemia.”</p>
+            </div>
+            <div class="lg:col-span-7">
+              <span class="text-xs tracking-[0.3em] text-[#c5a059]">xiv · praga, república checa</span>
+              <h2 class="font-title text-4xl sm:text-5xl text-[#e6dfd9] mt-2 mb-4">catedral de san vito</h2>
+              <p class="text-base text-[#c9c5c2]/90 leading-relaxed mb-4 italic">
+                “agujas de piedra ennegrecida que rasgan la niebla de bohemia, gárgolas vigilando el frío y vitrales que encienden el suelo como brasas.”
+              </p>
+              <p class="text-sm text-[#c9c5c2]/75 leading-relaxed">
+                algún día caminarás bajo esas bóvedas altas y sentirás cómo la piedra fría guarda el eco de todo lo que amas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 17. MARACAIBO (SU TIERRA) -->
+      <section id="maracaibo" class="scroll-mt-20">
+        <div class="velvet-card rounded-3xl p-8 sm:p-12 border border-[#c5a059]/25">
+          <div class="max-w-3xl mx-auto text-center">
+            <span class="text-xs tracking-[0.3em] text-[#c5a059]">xv · origen y raíz</span>
+            <h2 class="font-title text-4xl sm:text-5xl text-[#e6dfd9] mt-2 mb-4">maracaibo, tu tierra</h2>
+            <p class="text-base text-[#c9c5c2]/90 leading-relaxed italic mb-6">
+              “llevas el sol de venezuela en el acento y el orgullo intacto de tu gente, incluso cuando vistes de negro y prefieres la penumbra.”
+            </p>
+            <div class="inline-block px-5 py-2 rounded-full bg-[#2b0505] border border-[#c5a059]/35 text-xs text-[#e3c178] mb-8">
+              un mocca café tibio con nostalgia de lago y puente
+            </div>
+
+            <div class="border-t border-[#c5a059]/20 pt-6">
+              <p class="text-xs tracking-widest text-[#c5a059] mb-4">voces de tu tierra que te acompañan</p>
+              <div class="flex flex-wrap justify-center gap-2.5 text-sm">
+                <span class="px-4 py-1.5 rounded-full bg-[#070404] border border-[#c5a059]/25 text-[#e6dfd9]">rawayana</span>
+                <span class="px-4 py-1.5 rounded-full bg-[#070404] border border-[#c5a059]/25 text-[#e6dfd9]">big soto</span>
+                <span class="px-4 py-1.5 rounded-full bg-[#070404] border border-[#c5a059]/25 text-[#e6dfd9]">neutro shorty</span>
+                <span class="px-4 py-1.5 rounded-full bg-[#070404] border border-[#c5a059]/25 text-[#e6dfd9]">ni me ladilles</span>
+                <span class="px-4 py-1.5 rounded-full bg-[#070404] border border-[#c5a059]/25 text-[#e6dfd9]">la pareja más aburrida del mundo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 18. BARRANQUILLA (SUS LUGARES) -->
+      <section id="barranquilla" class="scroll-mt-20">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs tracking-[0.3em] text-[#c5a059]">xvi · refugios en la ciudad</span>
+          <h2 class="font-title text-4xl sm:text-5xl text-[#e6dfd9] mt-2 mb-3">tu barranquilla</h2>
+          <p class="text-[#c9c5c2]/80 italic">los rincones donde el café, el vino y la noche tienen tu nombre</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Época -->
+          <a href="https://www.instagram.com/weare.epoca/" target="_blank" rel="noopener noreferrer" class="velvet-card rounded-2xl p-7 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs text-[#c5a059]">café & soundbar</span>
+                <span class="text-xs text-[#c9c5c2]/50 group-hover:text-[#e3c178]">@weare.epoca ↗</span>
+              </div>
+              <h3 class="font-title text-3xl text-[#e6dfd9] group-hover:text-[#e3c178] transition-colors mb-3">época</h3>
+              <p class="text-sm text-[#c9c5c2]/85 leading-relaxed">
+                de día un templo luminoso para el café de especialidad; de noche un soundbar íntimo donde la música analógica, la luz baja y los cócteles curan cualquier prisa.
+              </p>
+            </div>
+            <span class="mt-5 text-xs text-[#c5a059]/80 italic">el ritual del grano y la aguja</span>
+          </a>
+
+          <!-- Eltana -->
+          <a href="https://www.instagram.com/eltana__/" target="_blank" rel="noopener noreferrer" class="velvet-card rounded-2xl p-7 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs text-[#c5a059]">vino & encuentro</span>
+                <span class="text-xs text-[#c9c5c2]/50 group-hover:text-[#e3c178]">@eltana__ ↗</span>
+              </div>
+              <h3 class="font-title text-3xl text-[#e6dfd9] group-hover:text-[#e3c178] transition-colors mb-3">tana</h3>
+              <p class="text-sm text-[#c9c5c2]/85 leading-relaxed">
+                uno de tus refugios preferidos: acogedor, sin poses, con eventos donde suena música de todo tipo mientras brindas con un par de copas de vino y bailas junto a tus amigos.
+              </p>
+            </div>
+            <span class="mt-5 text-xs text-[#c5a059]/80 italic">risas tibias y copas tintas</span>
+          </a>
+
+          <!-- Megaclub -->
+          <a href="https://www.instagram.com/wearemegaclub/" target="_blank" rel="noopener noreferrer" class="velvet-card rounded-2xl p-7 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs text-[#c5a059]">la noche entera</span>
+                <span class="text-xs text-[#c9c5c2]/50 group-hover:text-[#e3c178]">@wearemegaclub ↗</span>
+              </div>
+              <h3 class="font-title text-3xl text-[#e6dfd9] group-hover:text-[#e3c178] transition-colors mb-3">megaclub</h3>
+              <p class="text-sm text-[#c9c5c2]/85 leading-relaxed">
+                tu discoteca favorita, un laberinto nocturno con múltiples ambientes para perderse entre luces, bajos profundos y noches interminables con los tuyos.
+              </p>
+            </div>
+            <span class="mt-5 text-xs text-[#c5a059]/80 italic">donde la madrugada no tiene reloj</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 19. CARTA CON LACRE -->
+      <section id="carta-lacre" class="scroll-mt-20">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs tracking-[0.3em] text-[#c5a059]">xvii · palabras selladas en cera</span>
+          <h2 class="font-title text-4xl sm:text-5xl text-[#e6dfd9] mt-2 mb-3">una carta para ti</h2>
+          <p class="text-[#c9c5c2]/80 italic">rompe el sello de lacre para leerla</p>
+        </div>
+
+        <div class="max-w-2xl mx-auto">
+          <!-- Sobre cerrado -->
+          <div id="sealed-envelope" class="velvet-card rounded-3xl p-10 sm:p-14 text-center relative overflow-hidden border border-[#c5a059]/35">
+            <div class="absolute inset-0 opacity-20 pointer-events-none" style="background: radial-gradient(circle at center, #8a111e 0%, transparent 70%);"></div>
+            <p class="font-title italic text-xl text-[#c9c5c2]/85 mb-8">para mary, en esta navidad de 2026</p>
+
+            <button type="button" onclick="openWaxSeal()" class="wax-seal w-24 h-24 rounded-full mx-auto flex items-center justify-center border-2 border-[#e3c178]/40 focus:outline-none" aria-label="romper sello de lacre">
+              <span class="font-gothic text-4xl text-[#e3c178] drop-shadow">m †</span>
+            </button>
+
+            <p class="text-xs tracking-[0.25em] text-[#c5a059] mt-6">toca el lacre borgoña</p>
+          </div>
+
+          <!-- Carta desplegada -->
+          <div id="opened-letter" class="hidden velvet-card rounded-3xl p-8 sm:p-14 border border-[#c5a059]/45 relative">
+            <div class="flex items-center justify-between border-b border-[#c5a059]/20 pb-4 mb-6">
+              <span class="text-xs tracking-[0.25em] text-[#c5a059]">navidad 2026</span>
+              <span class="font-gothic text-2xl text-[#e3c178]">mary †</span>
+            </div>
+
+            <div id="letter-body" class="space-y-5 font-body text-lg sm:text-xl text-[#e6dfd9]/95 leading-relaxed">
+              <!-- Rellenado desde la constante `carta` -->
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-[#c5a059]/20 text-right">
+              <p class="font-title italic text-2xl text-[#e3c178]">con todo mi cariño,</p>
+              <p class="font-gothic text-3xl text-[#e6dfd9] mt-1">juanma</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 20. MENSAJE FINAL Y BOTÓN PARA VOLVER A CRUZAR LAS PUERTAS -->
+    <footer class="border-t border-[#c5a059]/20 bg-[#050202] py-16 px-4 text-center">
+      <div class="max-w-xl mx-auto space-y-4">
+        <p class="font-gothic text-4xl text-[#e3c178]">mary †</p>
+        <p class="font-title italic text-xl text-[#c9c5c2]/90">
+          “que nunca te falte un vitral encendido, una canción que te estremezca y una copa de vino para brindar por lo que arde.”
+        </p>
+        <p class="text-sm text-[#c5a059] pt-2">feliz navidad 2026 · juanma</p>
+
+        <div class="pt-8">
+          <button type="button" onclick="resetGates()" class="px-5 py-2 rounded-full border border-[#c5a059]/30 text-xs tracking-widest text-[#c9c5c2]/70 hover:text-[#e3c178] hover:border-[#c5a059] transition-all">
+            volver a cruzar las cuatro puertas ✧
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* =====================================================================
+       CONSTANTE DE LA CARTA (EDITA ESTE TEXTO CUANDO QUIERAS PONER TU CARTA)
+       ===================================================================== */
+    const carta = `querida mary,
+
+quise construirte un lugar que se pareciera a ti: una pequeña catedral nocturna donde la luz entra filtrada por vitrales de cine, donde suena una guitarra lenta entre el humo y donde cada detalle guarda algo de lo que amas.
+
+admiro tu manera tan tuya de mirar el mundo, esa mezcla de sensibilidad literaria, fuego borgoña y ternura silenciosa que vuelve inolvidable cualquier conversación contigo.
+
+que esta navidad de 2026 te regale noches cálidas, música que te erice la piel, libros que te acompañen y razones de sobra para seguir brillando en medio de tu propia penumbra.
+
+feliz navidad, mary.`;
+
+    /* =====================================================================
+       DATOS DE LA PÁGINA
+       ===================================================================== */
+    const door4Options = [
+      { title: "dead ringers", correct: true },
+      { title: "the fly", correct: false },
+      { title: "la notte", correct: true },
+      { title: "l'eclisse", correct: false },
+      { title: "after life", correct: true },
+      { title: "shoplifters", correct: false },
+      { title: "chungking express", correct: true },
+      { title: "2046", correct: false },
+      { title: "lost highway", correct: true },
+      { title: "phantom thread", correct: false },
+      { title: "vivre sa vie", correct: false },
+      { title: "aftersun", correct: false }
+    ];
+
+    const letterboxdFilms = [
+      { title: "in the mood for love", note: "wong kar-wai · el deseo contenido en un pasillo estrecho." },
+      { title: "2046", note: "wong kar-wai · un tren hacia los recuerdos que nunca se borran." },
+      { title: "lost highway", note: "david lynch · la carretera nocturna donde la identidad se bifurca." },
+      { title: "phantom thread", note: "paul thomas anderson · puntadas ocultas en el forro del terciopelo." },
+      { title: "cries and whispers", note: "ingmar bergman · habitaciones carmesí donde el alma susurra." },
+      { title: "the piano teacher", note: "michael haneke · disciplina helada y pulsión subterránea." },
+      { title: "crash", note: "david cronenberg · cicatrices de cromo, cuero y asfalto." },
+      { title: "the fly", note: "david cronenberg · la metamorfosis trágica de la carne." },
+      { title: "perfect days", note: "wim wenders · la poesía silenciosa de mirar las hojas al amanecer." },
+      { title: "aftersun", note: "charlotte wells · destellos de luz estroboscópica sobre una memoria." },
+      { title: "monster", note: "hirokazu koreeda · la verdad fragmentada bajo la tormenta." },
+      { title: "before sunrise", note: "richard linklater · una noche en viena antes de que salga el sol." },
+      { title: "love letter", note: "shunji iwai · cartas enviadas a la nieve de otaru." },
+      { title: "petite maman", note: "céline sciamma · el bosque otoñal donde dos infancias se encuentran." },
+      { title: "shoplifters", note: "hirokazu koreeda · los lazos elegidos bajo un techo humilde." },
+      { title: "still walking", note: "hirokazu koreeda · un día de verano frente al mar y los duelos familiares." },
+      { title: "taste of cherry", note: "abbas kiarostami · el polvo dorado de las colinas y el sabor de la vida." },
+      { title: "irma vep", note: "olivier assayas · látex negro, cine dentro del cine y noches en parís." },
+      { title: "three colours: red", note: "krzysztof kieślowski · hilos invisibles tejiendo el azar." },
+      { title: "three colours: blue", note: "krzysztof kieślowski · el duelo disuelto en una sinfonía azul." },
+      { title: "l'eclisse", note: "michelangelo antonioni · la esquina vacía al caer la tarde." },
+      { title: "vivre sa vie", note: "jean-luc godard · doce cuadros sobre la libertad y la mirada." },
+      { title: "the 400 blows", note: "françois truffaut · correr hasta detenerse frente al mar." },
+      { title: "funeral parade of roses", note: "toshio matsumoto · vanguardia nocturna en el tokio subterráneo." },
+      { title: "y tu mamá también", note: "alfonso cuarón · carretera, juventud y el tiempo que todo lo cambia." }
+    ];
+
+    const authorsData = [
+      {
+        name: "mariana enriquez",
+        tag: "nuestra parte de noche · terror gótico",
+        quote: "“la oscuridad no es ausencia de luz: es una materia viva que se pega a los huesos cuando nadie mira.”",
+        desc: "el ritual, el humo del cigarrillo en el cementerio, la adolescencia rabiosa y lo sagrado mezclado con el barro y la sangre."
+      },
+      {
+        name: "mónica ojeda",
+        tag: "mandíbula · poética del abismo",
+        quote: "“el miedo es una forma de devoción: aquello que más nos aterra es también lo que nos mantiene despiertas.”",
+        desc: "prosa afilada que muerde la carne, lo sagrado y lo monstruoso desde la intimidad femenina."
+      },
+      {
+        name: "arthur rimbaud",
+        tag: "una temporada en el infierno",
+        quote: "“una noche senté a la belleza en mis rodillas. y la encontré amarga. y la injurié.”",
+        desc: "el relámpago maldito, la embriaguez de los sentidos y la alquimia del verbo encendido."
+      },
+      {
+        name: "clarice lispector",
+        tag: "agua viva · epifanía íntima",
+        quote: "“te escribo como quien aprende a respirar por primera vez en medio de la noche.”",
+        desc: "la mirada que atraviesa la superficie de las cosas hasta tocar el pulso crudo de existir."
+      },
+      {
+        name: "maría fernanda ampuero",
+        tag: "pelea de gallos · visceral",
+        quote: "“en las casas cerradas siempre hay algo latiendo detrás de las paredes.”",
+        desc: "relatos donde la ternura y la violencia conviven en la misma mesa sin pedir permiso."
+      }
+    ];
+
+    const vinylsData = [
+      { title: "around the fur", artist: "deftones", labelColor: "#6b0f1a", accent: "#e3c178", note: "sudor, distorsión y verano nocturno" },
+      { title: "white pony", artist: "deftones", labelColor: "#2a282b", accent: "#c9c5c2", note: "plata líquida y ensueño pesado" },
+      { title: "grace", artist: "jeff buckley", labelColor: "#3d2214", accent: "#e3c178", note: "una voz que se quiebra como cristal" },
+      { title: "preacher's daughter", artist: "ethel cain", labelColor: "#4a0404", accent: "#d4af37", note: "liturgia oscura y carreteras polvorientas" },
+      { title: "rid of me", artist: "pj harvey", labelColor: "#590913", accent: "#e6dfd9", note: "guitarra cruda y furia sin filtro" },
+      { title: "the downward spiral", artist: "nine inch nails", labelColor: "#1f1814", accent: "#c5a059", note: "óxido, máquina y descenso interior" },
+      { title: "i let it in and it took everything", artist: "loathe", labelColor: "#2e080e", accent: "#c9c5c2", note: "peso abisal y belleza etérea" },
+      { title: "let love in", artist: "nick cave & the bad seeds", labelColor: "#4f0710", accent: "#e3c178", note: "campanas de hierro y devoción" }
+    ];
+
+    const playlists44 = [
+      { title: "la represión es una madre que devora", url: "https://open.spotify.com/playlist/2SI8yBNigUHwvXfampxWsP?si=2d59c832152d41e8" },
+      { title: "quiero amar en la medida que lo haría un loco", url: "https://open.spotify.com/playlist/5K5YKLWnD1NXNTDlnSFBdV?si=fbbac6b296a34f5a" },
+      { title: "inmersión, ruego y ruinas", url: "https://open.spotify.com/playlist/1B4YgTx7qzo1QtSFbHp7nh?si=9128295572a94903" },
+      { title: "venas sobresalientes", url: "https://open.spotify.com/playlist/3k67gr69Kop8QcMbOPo0M0?si=e9e51bb8550644f5" },
+      { title: "penetración más allá del velo de la carne", url: "https://open.spotify.com/playlist/6OIkzmsTfkN7SLRhuiT0mI?si=62c575b68d7e4164" },
+      { title: "muerdo y saboreo pulsión, metal y espina dorsal", url: "https://open.spotify.com/playlist/2JRyInMQaVWUtrkc6L0Fh2?si=de0e3732f5384838" },
+      { title: "ascenso de las cenizas", url: "https://open.spotify.com/playlist/5ck3DEhaBkdrGzYV6f2MlE?si=3a2f6e1b1ec2496a" },
+      { title: "eros es el verbo de la sensibilidad articulada", url: "https://open.spotify.com/playlist/2BYVHSWKn6M8rjQG6WvWR9?si=2d248edcdd62486d" },
+      { title: "gata, vampira, brujita", url: "https://open.spotify.com/playlist/0fE7FYPhwYD3jnl55gEPXF?si=b9019879f3f34f64" },
+      { title: "énfasis en bellucci", url: "https://open.spotify.com/playlist/16KmkluL83C1IjuCiQRDCa?si=faec692a413f42b8" },
+      { title: "rubia sol, morena luna", url: "https://open.spotify.com/playlist/79EecBoAnZOp7LJLOvp8wp?si=cec80c2027584686" },
+      { title: "ensanchándome el pecho", url: "https://open.spotify.com/playlist/1DzPrSYlJ8j97wvBlnQi3Y?si=ce7496e7de5d4637" },
+      { title: "braman, rugen y estrujan el alma", url: "https://open.spotify.com/playlist/52iS4tSPvcwmH1JObVCG7A?si=b72063e3430347c5" },
+      { title: "de los colmillos cuelga mi sangre", url: "https://open.spotify.com/playlist/0U9F4yKOGxWwkH3bGUlpaJ?si=ef2c65ff78bf48a8" },
+      { title: "chirridos metálicos", url: "https://open.spotify.com/playlist/4Z2KEypG3fsCFkbfjTABLE?si=5ba736e24fda4634" },
+      { title: "madre, bendita tú eres", url: "https://open.spotify.com/playlist/2RF0qmiLRjPz8uYrVmMJ18?si=d48fd269bb08419d" },
+      { title: "caladas en tornamesas", url: "https://open.spotify.com/playlist/25Ulo2mNE7kXp98UVlDOMT?si=c033c5abcd394a1a" },
+      { title: "sagrada, obscena, flamenca", url: "https://open.spotify.com/playlist/7lY6g5c7UEHWhMD2pGHcTT?si=db91d281e9814c6f" },
+      { title: "de sangre lynchiana", url: "https://open.spotify.com/playlist/2j272qVHKYAiOsZyl6FIcA?si=0448709590d94635" },
+      { title: "arañazos y brotes de coágulos", url: "https://open.spotify.com/playlist/2RgBrEqlAffd7kyxGJ1LMw?si=04c57fbcd3eb4311" },
+      { title: "vórtice de distorsión", url: "https://open.spotify.com/playlist/45gGHRx0mGGS17tYs1DtkK?si=98ed3f272bf74172" },
+      { title: "embestida por dagas y puñales", url: "https://open.spotify.com/playlist/0K9O2Oe83jfME61RdxGL4X?si=cffb85843bc14295" },
+      { title: "desgarros y fisuras", url: "https://open.spotify.com/playlist/3URibPuV0WR3Dg6lxF3D9K?si=d84a493efea6483a" },
+      { title: "qué se puede hacer salvo ver películas", url: "https://open.spotify.com/playlist/5a1v4KletfjE1YXT1zgfdu?si=ce478f04b7994b30" },
+      { title: "vértebras retorcidas en una danza visceral", url: "https://open.spotify.com/playlist/1AU9QRr8YECzbOAV5aprxP?si=587f52c404a44420" },
+      { title: "ʚ♡⃛ɞ hey, nana", url: "https://open.spotify.com/playlist/16LDWo2JZDDgam6uFGc3BE?si=e20c29f9b1364cca" },
+      { title: "dulce introducción al caos", url: "https://open.spotify.com/playlist/2JXefHUZKGVDIJIirrpuun?si=050ef6b61522472d" },
+      { title: "her beauty, her fantastic, demoniacal beauty", url: "https://open.spotify.com/playlist/30zr2FexO2Hem5oxnasN3b?si=ebf8b9d594b64d26" },
+      { title: "embebida de new york", url: "https://open.spotify.com/playlist/1GfHDhi4YJTMbHzGYLMbso?si=9ca18d23eacb4b88" },
+      { title: "directed by chantal akerman & agnès varda", url: "https://open.spotify.com/playlist/1Yziihr1qDA6agchZPszBk?si=2264aaf0b4f740ff" },
+      { title: "marcas de labial en copas de vino y éric rohmer", url: "https://open.spotify.com/playlist/0ppjlvMGCJYKzTrssU4dpP?si=784115c6c65f4df2" },
+      { title: "cursed divine is slowly rotting away inside me", url: "https://open.spotify.com/playlist/2PWlTsMulJ6IC0HaXzKl8F?si=b21164851ec44a55" },
+      { title: "existir es una excepción que exige belleza", url: "https://open.spotify.com/playlist/5uqWkpwo93pdrcDj60LdHT?si=1671bfa19c344361" },
+      { title: "frótame hasta que sangre", url: "https://open.spotify.com/playlist/3Fo7q5wFnfyThFrf7pWjbI?si=1fd521c124754e1c" },
+      { title: "live at sin-é", url: "https://open.spotify.com/playlist/5f4okAIa7gZHw8u3qAwKeo?si=3766be5c0ed24893" },
+      { title: "a la mujer de la nouvelle vague", url: "https://open.spotify.com/playlist/4rtDw2jBlwttK094yH7DPF?si=715155aec9f947d8" },
+      { title: "nuestra parte de noche de mariana enriquez", url: "https://open.spotify.com/playlist/3vmpY1WsAdX52etudkksra?si=3f19069bf0014831" },
+      { title: "you're home", url: "https://open.spotify.com/playlist/14Cr59WRNgFG7CFW5aAHcV?si=0c1d1c8c80cf42ed" },
+      { title: "dame una calada y fúmame entera", url: "https://open.spotify.com/playlist/2Omlls48y5FU4HW7aM1cnY?si=351dfd6e4b434dd2" },
+      { title: "los peligros de fumar en la cama", url: "https://open.spotify.com/playlist/5fABVxefRq1EEsQLii8Y2c?si=1528e4efc9ae44c7" },
+      { title: "ira desmedida", url: "https://open.spotify.com/playlist/4Udr2yvJq5ICGLnTgLBdIx?si=8d63ae89ec5e4236" },
+      { title: "de ataúdes, podredumbre y descomposición", url: "https://open.spotify.com/playlist/5yPB7vZLRpGgTT4sSuICFZ?si=03030ffd0b29406b" },
+      { title: "extractos del diario de baudelaire", url: "https://open.spotify.com/playlist/3KfYyY1ZdWmQcyO74KnEYC?si=e982257390ac4ed4" },
+      { title: "mi filmoteca: wong kar wai ✧", url: "https://open.spotify.com/playlist/6FhH9Mf7ICCRu4C9kZibfs?si=e24f00cf382c4fe6" }
+    ];
+
+    const lovedThings = [
+      "dagas", "cabernet", "vinotinto", "marcas de labial", "corazones religiosos",
+      "terror latinoamericano", "body horror", "gibson sg roja y negra", "la femme",
+      "lady macbeth", "smokey eyes", "rosas", "chaquetas de cuero", "marlboro rojo",
+      "rosarios", "vinilos", "luna", "ysl"
+    ];
+
+    /* =====================================================================
+       LÓGICA DE LAS 4 PUERTAS
+       ===================================================================== */
+    let litCandles = [false, false, false];
+    let failsDoor2 = 0;
+    let failsDoor3 = 0;
+    let failsDoor4 = 0;
+    let selectedDoor4Films = new Set();
+
+    function lightCandle(idx) {
+      if (litCandles[idx]) return;
+      litCandles[idx] = true;
+      document.getElementById(`candle-glow-${idx}`).classList.remove("opacity-0");
+      document.getElementById(`candle-flame-${idx}`).classList.remove("opacity-0");
+      document.getElementById(`candle-core-${idx}`).classList.remove("opacity-0");
+      const label = document.getElementById(`candle-label-${idx}`);
+      label.textContent = "encendido";
+      label.classList.remove("text-[#c9c5c2]/60");
+      label.classList.add("text-[#e3c178]");
+
+      if (litCandles.every(Boolean)) {
+        document.getElementById("door-1-msg").textContent = "la llama ilumina el umbral…";
+        setTimeout(() => advanceDoor(2), 950);
+      }
+    }
+
+    function advanceDoor(step) {
+      document.querySelectorAll(".door-step").forEach(el => el.classList.add("hidden"));
+      document.getElementById(`door-${step}`).classList.remove("hidden");
+      for (let i = 1; i <= 4; i++) {
+        const dot = document.getElementById(`dot-${i}`);
+        if (i <= step) {
+          dot.classList.add("bg-[#c5a059]", "border-[#c5a059]");
+          dot.classList.remove("border-[#c5a059]/40", "bg-transparent");
+        }
+      }
+    }
+
+    function checkDoor2(isCorrect, btn) {
+      const msg = document.getElementById("door-2-msg");
+      if (isCorrect) {
+        btn.classList.add("border-[#e3c178]", "bg-[#3d0808]");
+        msg.className = "text-sm text-[#e3c178] mt-4 min-h-[1.25rem] italic";
+        msg.textContent = "san vito abre sus puertas de piedra…";
+        setTimeout(() => advanceDoor(3), 850);
+      } else {
+        failsDoor2++;
+        btn.classList.add("border-[#8a111e]", "opacity-60");
+        msg.textContent = "esa nave no guarda tu plegaria, intenta de nuevo.";
+        if (failsDoor2 >= 2) {
+          document.getElementById("bypass-2").classList.remove("hidden");
+        }
+      }
+    }
+
+    function checkDoor3(isCorrect, btn) {
+      const msg = document.getElementById("door-3-msg");
+      if (isCorrect) {
+        btn.classList.add("border-[#e3c178]", "bg-[#3d0808]");
+        msg.className = "text-sm text-[#e3c178] mt-4 min-h-[1.25rem] italic";
+        msg.textContent = "el reloj marca la hora exacta…";
+        setTimeout(() => advanceDoor(4), 850);
+      } else {
+        failsDoor3++;
+        btn.classList.add("border-[#8a111e]", "opacity-60");
+        msg.textContent = "ese no es el dueño del pasillo rojo.";
+        if (failsDoor3 >= 2) {
+          document.getElementById("bypass-3").classList.remove("hidden");
+        }
+      }
+    }
+
+    function renderDoor4Grid() {
+      const grid = document.getElementById("door-4-grid");
+      grid.innerHTML = "";
+      door4Options.forEach((film, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "p-3 rounded-xl border border-[#c5a059]/25 bg-[#120607] text-xs sm:text-sm text-[#c9c5c2] hover:border-[#c5a059]/60 transition-all";
+        btn.textContent = film.title;
+        btn.onclick = () => {
+          if (selectedDoor4Films.has(index)) {
+            selectedDoor4Films.delete(index);
+            btn.classList.remove("bg-[#590913]", "border-[#e3c178]", "text-[#e6dfd9]");
+          } else {
+            if (selectedDoor4Films.size >= 5) return;
+            selectedDoor4Films.add(index);
+            btn.classList.add("bg-[#590913]", "border-[#e3c178]", "text-[#e6dfd9]");
+          }
+          document.getElementById("selected-films-count").textContent = selectedDoor4Films.size;
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function verifyDoor4() {
+      const msg = document.getElementById("door-4-msg");
+      if (selectedDoor4Films.size !== 5) {
+        msg.textContent = "debes elegir exactamente cinco películas.";
+        return;
+      }
+      const allCorrect = Array.from(selectedDoor4Films).every(idx => door4Options[idx].correct);
+      if (allCorrect) {
+        msg.className = "text-sm text-[#e3c178] mt-3 min-h-[1.25rem] italic";
+        msg.textContent = "bienvenida a tu templo, mary †";
+        setTimeout(unlockSanctuary, 800);
+      } else {
+        failsDoor4++;
+        msg.textContent = "alguna de esas cintas no pertenece a tus cinco sagradas.";
+        if (failsDoor4 >= 2) {
+          document.getElementById("bypass-4").classList.remove("hidden");
+        }
+      }
+    }
+
+    function unlockSanctuary() {
+      try {
+        localStorage.setItem("mary_navidad_2026_unlocked", "true");
+      } catch (e) {}
+      const gate = document.getElementById("gate-overlay");
+      const main = document.getElementById("sanctuary-main");
+      gate.classList.add("opacity-0", "pointer-events-none");
+      setTimeout(() => {
+        gate.classList.add("hidden");
+        main.classList.remove("opacity-0");
+      }, 900);
+    }
+
+    function resetGates() {
+      try {
+        localStorage.removeItem("mary_navidad_2026_unlocked");
+      } catch (e) {}
+      litCandles = [false, false, false];
+      failsDoor2 = 0;
+      failsDoor3 = 0;
+      failsDoor4 = 0;
+      selectedDoor4Films.clear();
+      document.getElementById("selected-films-count").textContent = "0";
+      for (let i = 0; i < 3; i++) {
+        document.getElementById(`candle-glow-${i}`).classList.add("opacity-0");
+        document.getElementById(`candle-flame-${i}`).classList.add("opacity-0");
+        document.getElementById(`candle-core-${i}`).classList.add("opacity-0");
+        const label = document.getElementById(`candle-label-${i}`);
+        label.textContent = "apagado";
+        label.classList.add("text-[#c9c5c2]/60");
+        label.classList.remove("text-[#e3c178]");
+      }
+      document.getElementById("door-1-msg").textContent = "";
+      document.getElementById("door-2-msg").textContent = "";
+      document.getElementById("door-3-msg").textContent = "";
+      document.getElementById("door-4-msg").textContent = "";
+      ["bypass-2", "bypass-3", "bypass-4"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      for (let i = 2; i <= 4; i++) {
+        const dot = document.getElementById(`dot-${i}`);
+        dot.classList.remove("bg-[#c5a059]", "border-[#c5a059]");
+        dot.classList.add("border-[#c5a059]/40", "bg-transparent");
+      }
+      renderDoor4Grid();
+      advanceDoor(1);
+
+      const gate = document.getElementById("gate-overlay");
+      const main = document.getElementById("sanctuary-main");
+      main.classList.add("opacity-0");
+      gate.classList.remove("hidden");
+      setTimeout(() => {
+        gate.classList.remove("opacity-0", "pointer-events-none");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 50);
+    }
+
+    /* =====================================================================
+       FUNCIONES INTERACTIVAS DE LA NAVE PRINCIPAL
+       ===================================================================== */
+    function renderLetterboxdPills() {
+      const container = document.getElementById("letterboxd-pills");
+      letterboxdFilms.forEach(f => {
+        const span = document.createElement("span");
+        span.className = "px-2.5 py-1 rounded-full bg-[#070404] border border-[#c5a059]/20";
+        span.textContent = f.title;
+        container.appendChild(span);
+      });
+    }
+
+    function drawRandomFilm() {
+      const titleEl = document.getElementById("oracle-film-title");
+      const noteEl = document.getElementById("oracle-film-note");
+      let ticks = 0;
+      const interval = setInterval(() => {
+        const sample = letterboxdFilms[Math.floor(Math.random() * letterboxdFilms.length)];
+        titleEl.textContent = sample.title;
+        noteEl.textContent = sample.note;
+        ticks++;
+        if (ticks >= 10) clearInterval(interval);
+      }, 65);
+    }
+
+    function selectAuthor(index) {
+      const data = authorsData[index];
+      document.getElementById("author-tag").textContent = data.tag;
+      document.getElementById("author-name").textContent = data.name;
+      document.getElementById("author-quote").textContent = data.quote;
+      document.getElementById("author-desc").textContent = data.desc;
+
+      document.querySelectorAll(".author-spine").forEach((el, i) => {
+        if (i === index) {
+          el.classList.remove("bg-[#1a0508]", "border-[#c5a059]/25");
+          el.classList.add("bg-[#2b0505]", "border-[#c5a059]/50");
+        } else {
+          el.classList.add("bg-[#1a0508]", "border-[#c5a059]/25");
+          el.classList.remove("bg-[#2b0505]", "border-[#c5a059]/50");
+        }
+      });
+    }
+
+    function renderVinyls() {
+      const grid = document.getElementById("vinyls-grid");
+      vinylsData.forEach((v, idx) => {
+        const card = document.createElement("div");
+        card.className = "velvet-card rounded-2xl p-6 flex flex-col items-center text-center cursor-pointer group";
+        card.onclick = () => toggleVinylSpin(idx);
+        card.innerHTML = `
+          <div class="relative w-36 h-36 mb-4 flex items-center justify-center">
+            <svg id="vinyl-disc-${idx}" viewBox="0 0 140 140" class="w-full h-full drop-shadow-[0_8px_16px_rgba(0,0,0,0.9)] transition-transform">
+              <circle cx="70" cy="70" r="66" fill="#090809" stroke="#292526" stroke-width="1.5" />
+              <circle cx="70" cy="70" r="56" fill="none" stroke="#1c191a" stroke-width="1" />
+              <circle cx="70" cy="70" r="46" fill="none" stroke="#221e20" stroke-width="1" />
+              <circle cx="70" cy="70" r="36" fill="none" stroke="#1a1718" stroke-width="1" />
+              <!-- Reflejo de luz sobre el vinilo -->
+              <path d="M70 4 A66 66 0 0 1 130 42 L70 70 Z" fill="#ffffff" opacity="0.05" />
+              <path d="M70 136 A66 66 0 0 1 10 98 L70 70 Z" fill="#ffffff" opacity="0.05" />
+              <!-- Etiqueta central personalizada -->
+              <circle cx="70" cy="70" r="23" fill="${v.labelColor}" stroke="${v.accent}" stroke-width="1.2" />
+              <circle cx="70" cy="70" r="3.5" fill="#070404" />
+            </svg>
+          </div>
+          <h3 class="font-title text-xl text-[#e6dfd9] group-hover:text-[#e3c178] transition-colors">${v.title}</h3>
+          <p class="text-xs text-[#c5a059] mb-2">${v.artist}</p>
+          <p class="text-xs text-[#c9c5c2]/75 italic mb-3">${v.note}</p>
+          <span id="vinyl-status-${idx}" class="text-[11px] tracking-widest text-[#c9c5c2]/50">tocar para girar</span>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleVinylSpin(idx) {
+      const disc = document.getElementById(`vinyl-disc-${idx}`);
+      const status = document.getElementById(`vinyl-status-${idx}`);
+      const isSpinning = disc.classList.contains("vinyl-spinning");
+      if (isSpinning) {
+        disc.classList.remove("vinyl-spinning");
+        status.textContent = "tocar para girar";
+        status.classList.remove("text-[#e3c178]");
+      } else {
+        disc.classList.add("vinyl-spinning");
+        status.textContent = "girando en el plato ✧";
+        status.classList.add("text-[#e3c178]");
+      }
+    }
+
+    function renderPlaylists(filter = "") {
+      const list = document.getElementById("playlists-list");
+      list.innerHTML = "";
+      const q = filter.trim().toLowerCase();
+      playlists44.forEach((pl, idx) => {
+        if (q && !pl.title.toLowerCase().includes(q)) return;
+        const item = document.createElement("a");
+        item.href = pl.url;
+        item.target = "_blank";
+        item.rel = "noopener noreferrer";
+        item.className = "flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-[#070404]/75 border border-[#c5a059]/15 hover:border-[#c5a059]/55 transition-all group";
+        item.innerHTML = `
+          <span class="text-sm text-[#e6dfd9] group-hover:text-[#e3c178] transition-colors">
+            <span class="text-xs text-[#c5a059]/70 mr-2">${String(idx + 1).padStart(2, "0")}.</span>${pl.title}
+          </span>
+          <span class="text-xs text-[#c5a059]/60 group-hover:text-[#e3c178] shrink-0">↗</span>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    function filterPlaylists() {
+      const val = document.getElementById("playlist-search").value;
+      renderPlaylists(val);
+    }
+
+    function drawRandomPlaylist() {
+      const choice = playlists44[Math.floor(Math.random() * playlists44.length)];
+      document.getElementById("random-playlist-name").textContent = `“${choice.title}”`;
+      document.getElementById("random-playlist-link").href = choice.url;
+    }
+
+    function filterPlaylists() {
+      const val = document.getElementById("playlist-search").value;
+      renderPlaylists(val);
+    }
+
+    function drawRandomPlaylist() {
+      const choice = playlists44[Math.floor(Math.random() * playlists44.length)];
+      document.getElementById("random-playlist-name").textContent = `“${choice}”`;
+      const cleanQuery = encodeURIComponent(choice.replace(/…/g, "").replace(/✧/g, "").trim());
+      document.getElementById("random-playlist-link").href = `https://open.spotify.com/search/${cleanQuery}`;
+    }
+
+    function renderLovedThings() {
+      const container = document.getElementById("loved-things-grid");
+      lovedThings.forEach(thing => {
+        const chip = document.createElement("span");
+        chip.className = "px-4 py-2 rounded-full bg-[#170608] border border-[#c5a059]/30 text-sm text-[#e6dfd9] hover:border-[#e3c178] hover:bg-[#3d0808] transition-all cursor-default";
+        chip.textContent = thing;
+        container.appendChild(chip);
+      });
+    }
+
+    function openWaxSeal() {
+      const sealBox = document.getElementById("sealed-envelope");
+      const letterBox = document.getElementById("opened-letter");
+      const letterBody = document.getElementById("letter-body");
+
+      letterBody.innerHTML = carta
+        .split("\n\n")
+        .map(p => `<p>${p.trim()}</p>`)
+        .join("");
+
+      sealBox.classList.add("hidden");
+      letterBox.classList.remove("hidden");
+    }
+
+    function spawnDustParticles() {
+      const container = document.getElementById("dust-container");
+      for (let i = 0; i < 24; i++) {
+        const dot = document.createElement("span");
+        const size = Math.random() * 2.5 + 1;
+        dot.style.position = "absolute";
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.borderRadius = "999px";
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${Math.random() * 100}%`;
+        dot.style.backgroundColor = i % 2 === 0 ? "#c5a059" : "#9e1422";
+        dot.style.animation = `floatDust ${8 + Math.random() * 10}s linear ${Math.random() * 6}s infinite`;
+        container.appendChild(dot);
+      }
+    }
+
+    /* =====================================================================
+       INICIALIZACIÓN AL CARGAR
+       ===================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      renderDoor4Grid();
+      renderLetterboxdPills();
+      renderVinyls();
+      renderPlaylists();
+      renderLovedThings();
+      spawnDustParticles();
+
+      let alreadyEntered = false;
+      try {
+        alreadyEntered = localStorage.getItem("mary_navidad_2026_unlocked") === "true";
+      } catch (e) {}
+
+      if (alreadyEntered) {
+        document.getElementById("gate-overlay").classList.add("hidden");
+        document.getElementById("sanctuary-main").classList.remove("opacity-0");
+      }
+    });
+  </script>
+</body>
+</html>

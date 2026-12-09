@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#080506">
 <title>Para Mary</title>
 <meta name="description" content="un relicario hecho para mary, navidad 2026">
@@ -95,10 +94,11 @@ output{display:block;min-height:2.6em;margin-top:14px;font:italic 500 1.55rem/1.
 .dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px 30px;padding:0;margin:0;list-style:none}
 .dos li{padding:12px 0;border-bottom:1px solid #6d102777;min-width:0}
 .dos b{display:block;font:600 1.4rem var(--titulo)}.dos span{color:var(--ceniza);font-style:italic}
-.altar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
-.altar article{text-align:center;min-width:0;padding:18px 14px;border:1px solid #cfa26133;background:#100a0c;border-radius:120px 120px 10px 10px/60px 60px 10px 10px}
-.altar .marco{max-width:190px;margin:0 auto 12px}
-.altar small{color:var(--oro);letter-spacing:.2em;font-size:.72rem;display:block;margin-top:14px}
+.altar{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.altar article{text-align:center;min-width:0;padding:18px 14px;border:1px solid #cfa26133;background:#100a0c;border-radius:120px 120px 10px 10px/60px 60px 10px 10px;display:flex;flex-direction:column;justify-content:flex-start}
+.altar .marco{width:100%;max-width:210px;margin:14px auto 12px;background:#080506}
+.altar .marco img{width:100%;height:auto;object-fit:contain}
+.altar small{color:var(--oro);letter-spacing:.2em;font-size:.72rem;display:block;margin-top:8px}
 .altar h3{color:var(--oro2);font-size:1.6rem}.altar p{margin:6px 0 0;font-style:italic;font-size:.98rem;line-height:1.45}
 /* ophelia / san vito */
 .cuadro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center}
@@ -120,18 +120,27 @@ output{display:block;min-height:2.6em;margin-top:14px;font:italic 500 1.55rem/1.
 .cancion:hover{border-color:var(--oro);transform:translateX(3px)}
 .cancion b{font:600 1.35rem/1.2 var(--titulo);display:block}.cancion small{color:var(--ceniza);font-style:italic;font-size:.98rem}
 .cancion .ir{flex:none;font-size:.85rem;color:var(--oro2);border:1px solid #cfa26155;border-radius:99px;padding:2px 12px}
-/* vinilos */
-.discos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px 14px}
-.disco{background:none;border:0;padding:0;text-align:center;color:var(--hueso);font:inherit;min-width:0;border-radius:12px}.disco:hover{background:none;box-shadow:none}
-.disco svg{width:100%;max-width:170px;display:block;margin:auto;filter:drop-shadow(0 8px 14px #000)}
-.disco b{display:block;font:600 1.15rem/1.2 var(--titulo);margin-top:8px}.disco small{display:block;color:var(--ceniza);font-size:.95rem}
-.gira{transform-origin:60px 60px}.disco.on .gira{animation:giro 2.4s linear infinite}
+/* vinilos con acabados y colores representativos */
+.discos{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:26px 16px}
+.disco{background:linear-gradient(170deg,#150b0e,#090507);border:1px solid #cfa2612b;padding:18px 12px 16px;text-align:center;color:var(--hueso);font:inherit;min-width:0;border-radius:16px;position:relative;transition:transform .35s,border-color .35s,box-shadow .35s}
+.disco:hover{transform:translateY(-4px);border-color:#cfa26188;background:linear-gradient(170deg,#1c0e13,#0b0608);box-shadow:0 14px 30px #000c,0 0 24px #a01d3a44}
+.disco svg{width:100%;max-width:176px;display:block;margin:auto;filter:drop-shadow(0 12px 18px #000e);transition:filter .35s}
+.disco.on{border-color:var(--oro);box-shadow:0 0 32px #a01d3a66,inset 0 0 28px #6d102733}
+.disco.on svg{filter:drop-shadow(0 0 22px var(--glow,#a01d3a88))}
+.disco b{display:block;font:600 1.18rem/1.2 var(--titulo);margin-top:12px}
+.disco small{display:block;color:var(--ceniza);font-size:.92rem;margin-top:2px}
+.disco .edicion{display:inline-block;margin-top:7px;font-size:.72rem;letter-spacing:.16em;color:var(--oro);border:1px solid #cfa26144;border-radius:99px;padding:1px 10px}
+.gira{transform-origin:60px 60px}.disco.on .gira{animation:giro 2.6s linear infinite}
 .disco.on b{color:var(--oro2)}
 /* misal */
 .misal{columns:3 230px;column-gap:30px;list-style:none;padding:0;margin:0;counter-reset:p}
 .misal li{counter-increment:p;break-inside:avoid;display:flex;gap:10px;padding:6px 0;border-bottom:1px dotted #6d1027;font-size:1rem;line-height:1.4}
 .misal li::before{content:counter(p);color:var(--vino);min-width:1.7em;font-variant-numeric:tabular-nums}
-.misal li.on{color:var(--oro);background:#6d102755}
+.misal li a{text-decoration:none;display:inline-flex;align-items:baseline;gap:6px;width:100%;justify-content:space-between}
+.misal li a span.ext{font-size:.82rem;color:var(--oro);opacity:.75;flex:none}
+.misal li a:hover span.ext{opacity:1}
+.misal li.on{color:var(--oro);background:#6d102755;padding-inline:6px;border-radius:6px}
+.misal li.on a{color:var(--oro2)}
 .misal li[hidden]{display:none}
 input[type=search]{width:100%;font:inherit;color:var(--hueso);background:#0b0507;border:1px solid #cfa26144;border-radius:12px;padding:10px 14px;margin:0 0 20px}
 input::placeholder{color:#ad979d99}
@@ -139,19 +148,21 @@ input::placeholder{color:#ad979d99}
 .muestras{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:28px}
 .muestras div{text-align:center;font-size:.95rem;max-width:110px;line-height:1.3}.muestras small{display:block;color:var(--ceniza);font-size:.8rem}
 .muestras i{display:block;width:70px;height:112px;margin:0 auto 6px;border-radius:50% 50% 3px 3px/45px 45px 3px 3px;border:1px solid #ebe0da44}
-/* galería */
-figure{min-width:0}figcaption{font:italic 400 1.18rem/1.4 var(--titulo);padding-top:10px;text-align:center;text-wrap:pretty}
+/* galería - fotos completas sin recortes */
+figure{min-width:0}figcaption{font:italic 400 1.15rem/1.4 var(--titulo);padding-top:10px;text-align:center;text-wrap:pretty}
 .sub{font:italic 500 1.7rem var(--titulo);color:var(--oro2);text-align:center;margin:50px 0 4px}
-.arcos{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 22px}.arcos figure{margin:0;flex:0 1 215px}
-.arcos img{width:100%;height:290px;object-fit:cover;display:block;border-radius:50% 50% 4px 4px/100px 100px 4px 4px;border:1px solid var(--oro);box-shadow:0 0 34px #a01d3a55}
-.carrete{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;scrollbar-color:var(--vino) transparent;overscroll-behavior-x:contain}
-.carrete figure{margin:0;flex:0 0 min(78%,290px);scroll-snap-align:center}.carrete img{width:100%;height:410px;object-fit:cover;object-position:top;border:1px solid var(--plata);display:block}
+.arcos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:30px 22px;align-items:start}
+.arcos figure{margin:0;background:#0b0608;border:1px solid var(--oro);border-radius:110px 110px 8px 8px/64px 64px 8px 8px;padding:14px 12px 16px;box-shadow:0 0 34px #a01d3a44;display:flex;flex-direction:column;align-items:center}
+.arcos img{width:100%;height:auto;max-height:360px;object-fit:contain;display:block;border-radius:88px 88px 4px 4px/48px 48px 4px 4px;background:#050304}
+.carrete{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;scrollbar-color:var(--vino) transparent;overscroll-behavior-x:contain;align-items:stretch}
+.carrete figure{margin:0;flex:0 0 min(80%,290px);scroll-snap-align:center;background:#0c0709;border:1px solid #c9c9d166;padding:10px 10px 14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 28px #000b}
+.carrete .prenda-box{width:100%;height:370px;display:flex;align-items:center;justify-content:center;background:#050304;overflow:hidden}
+.carrete img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
 .ctrl{display:flex;justify-content:center;gap:12px;margin-top:6px}.ctrl button{padding:4px 18px;font-size:1.3rem}
-.polas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:34px 24px;padding:6px 6px 0}
+.polas{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:34px 24px;padding:6px 6px 0;align-items:start}
 .pola{margin:0;background:#ebe0da;color:#2b0610;padding:10px 10px 14px;box-shadow:0 14px 30px #000b;transform:rotate(var(--r,-2deg));transition:transform .4s}
 .pola:hover{transform:rotate(0) scale(1.03)}
-.pola img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;filter:sepia(.18) contrast(1.05)}
-.pola.h img{aspect-ratio:16/10}
+.pola img{display:block;width:100%;height:auto;object-fit:contain;background:#120a0d;filter:sepia(.14) contrast(1.04)}
 .pola figcaption{color:#3b0814;font-size:1.05rem;padding-top:10px}
 /* lugares */
 .lugares{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
@@ -177,7 +188,7 @@ footer p{max-width:34rem;margin:12px auto}
 /* lightbox */
 #luz{position:fixed;inset:0;z-index:80;background:#050203f2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:14px}
 #luz[hidden]{display:none}
-#luz img{max-width:100%;max-height:76vh;border:1px solid var(--oro);box-shadow:0 0 60px #a01d3a66}
+#luz img{max-width:100%;max-height:76vh;object-fit:contain;border:1px solid var(--oro);box-shadow:0 0 60px #a01d3a66}
 #luz p{margin:0;max-width:34rem;text-align:center;font:italic 1.2rem var(--titulo)}
 /* puertas */
 #umbral[hidden]{display:none}
@@ -244,11 +255,11 @@ footer p{max-width:34rem;margin:12px auto}
 
 <section id="altar" class="rv"><span class="rom">v · santoral profano</span><h2>tu altar</h2><p class="nota">a quienes les prendes velas</p>
 <div class="altar">
-<article><small>tu cantante favorita</small><div class="marco" style="margin-top:14px"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.20%20PM%20%283%29.jpeg" alt="pj harvey con guitarra" width="736" height="501" loading="lazy" decoding="async" class="zoom"></div><h3 style="margin-top:12px">pj harvey</h3><p>guitarra cruda, confesión sin anestesia y furia sagrada en cada verso.</p></article>
-<article><small>icono</small><div class="marco" style="margin-top:14px"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.19%20PM%20%282%29.jpeg" alt="mónica bellucci, ojos ahumados" width="640" height="640" loading="lazy" decoding="async" class="zoom"></div><h3 style="margin-top:12px">mónica bellucci</h3><p>párpados de humo, uñas vinotinto y una mirada que no pide permiso.</p></article>
-<article><small>moda · alta costura oscura</small><div class="marco" style="margin-top:14px"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.21%20PM%20%283%29.jpeg" alt="vestido de gasa blanca bajo la lluvia, estética de alexander mcqueen" width="736" height="1253" loading="lazy" decoding="async" class="zoom"></div><h3 style="margin-top:12px">alexander mcqueen</h3><p>romántico trágico, corsés de espina, encaje y una belleza que hiere al mirarla.</p></article>
-<article><small>moda · sombra de amberes</small><div class="marco" style="margin-top:14px"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.18%20PM%20%281%29.jpeg" alt="sastrería gris con cintas negras sueltas, estética de ann demeulemeester" width="736" height="1308" loading="lazy" decoding="async" class="zoom"></div><h3 style="margin-top:12px">ann demeulemeester</h3><p>poesía andrógina, plumas negras, cuero suave y siluetas de caída líquida.</p></article>
-<article><small>modelo · musa nocturna</small><h3 style="margin-top:12px">gabriette</h3><p>cejas finas, labios oscuros y actitud de madrugada.</p></article>
+<article><small>tu cantante favorita</small><div class="marco"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.20%20PM%20%283%29.jpeg" alt="pj harvey con guitarra" width="736" height="501" loading="lazy" decoding="async" class="zoom"></div><h3>pj harvey</h3><p>guitarra cruda, confesión sin anestesia y furia sagrada en cada verso.</p></article>
+<article><small>icono</small><div class="marco"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.19%20PM%20%282%29.jpeg" alt="mónica bellucci, ojos ahumados" width="640" height="640" loading="lazy" decoding="async" class="zoom"></div><h3>mónica bellucci</h3><p>párpados de humo, uñas vinotinto y una mirada que no pide permiso.</p></article>
+<article><small>moda · alta costura oscura</small><div class="marco"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.21%20PM%20%283%29.jpeg" alt="vestido de gasa blanca bajo la lluvia, estética de alexander mcqueen" width="736" height="1253" loading="lazy" decoding="async" class="zoom"></div><h3>alexander mcqueen</h3><p>romántico trágico, corsés de espina, encaje y una belleza que hiere al mirarla.</p></article>
+<article><small>moda · sombra de amberes</small><div class="marco"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.18%20PM%20%281%29.jpeg" alt="sastrería gris con cintas negras sueltas, estética de ann demeulemeester" width="736" height="1308" loading="lazy" decoding="async" class="zoom"></div><h3>ann demeulemeester</h3><p>poesía andrógina, plumas negras, cuero suave y siluetas de caída líquida.</p></article>
+<article><small>modelo · musa nocturna</small><div class="marco"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.21%20PM.jpeg" alt="gabriette frente al espejo con vestido negro y tacones" width="736" height="981" loading="lazy" decoding="async" class="zoom"></div><h3>gabriette</h3><p>cejas finas, labios oscuros y actitud de madrugada.</p></article>
 </div></section>
 
 <section id="cuadro" class="rv"><span class="rom">vi · el cuadro favorito</span><h2>ophelia</h2><p class="nota">john everett millais, 1851</p>
@@ -265,9 +276,9 @@ footer p{max-width:34rem;margin:12px auto}
 <a class="cancion" href="https://open.spotify.com/search/silver%20bleed" target="_blank" rel="noopener"><span><b>silver</b><small>bleed · brillo metálico cortando la madrugada</small></span><span class="ir">escuchar ↗</span></a>
 </div></section>
 
-<section id="vinilos" class="rv"><span class="rom">ix · surcos en la oscuridad</span><h2>tu colección de vinilos</h2><p class="nota">toca uno y míralo girar. se ven mejor con la luz apagada y el volumen alto.</p><div class="discos" id="discos"></div></section>
+<section id="vinilos" class="rv"><span class="rom">ix · surcos en la oscuridad</span><h2>tu colección de vinilos</h2><p class="nota">ediciones prensadas en tus colores. toca uno y míralo girar con la luz apagada.</p><div class="discos" id="discos"></div></section>
 
-<section id="sonido" class="rv"><span class="rom">x · cuarenta y cuatro salmos</span><h2>tu misal de playlists</h2><p class="nota">cuarenta y cuatro maneras de nombrar lo que sientes. loathe, deftones, nick cave, nine inch nails y ethel cain rondan por aquí.</p>
+<section id="sonido" class="rv"><span class="rom">x · cuarenta y cuatro salmos</span><h2>tu misal de playlists</h2><p class="nota">cuarenta y cuatro maneras de nombrar lo que sientes. toca cualquiera para abrirla en spotify.</p>
 <div class="sorteo" style="margin:0 0 24px"><button type="button" id="bm">abrir el misal al azar ✧</button><output id="om" aria-live="polite"></output></div>
 <input type="search" id="buscar" placeholder="filtrar entre tus 44 playlists…" aria-label="filtrar playlists" autocomplete="off">
 <ol class="misal" id="misal"></ol></section>
@@ -278,7 +289,7 @@ footer p{max-width:34rem;margin:12px auto}
 
 <section id="cosas" class="rv"><span class="rom">xii · inventario de devociones</span><h2>cosas que amas</h2><p class="nota">tu gabinete de reliquias</p><ul class="tiras"><li>dagas</li><li>cabernet</li><li>vinotinto</li><li>marcas de labial</li><li>corazones religiosos</li><li>terror latinoamericano</li><li>body horror</li><li>gibson sg roja y negra</li><li>la femme</li><li>lady macbeth</li><li>smokey eyes</li><li>rosas</li><li>chaquetas de cuero</li><li>marlboro rojo</li><li>rosarios</li><li>vinilos</li><li>luna</li><li>ysl</li></ul></section>
 
-<section id="galeria" class="rv"><span class="rom">xiii · tres cámaras de atmósfera</span><h2>galería</h2><p class="nota">pedazos de tu universo, uno por uno</p>
+<section id="galeria" class="rv"><span class="rom">xiii · tres cámaras de atmósfera</span><h2>galería</h2><p class="nota">pedazos de tu universo, uno por uno y sin recortes</p>
 <h3 class="sub">sala primera · reliquias</h3>
 <div class="arcos">
 <figure><img src="WhatsApp%20Image%202026-12-08%20at%206.14.16%20PM.jpeg" alt="corazón sagrado de oro atravesado por siete dagas" width="400" height="307" loading="lazy" decoding="async" class="zoom"><figcaption>un corazón de oro con siete filos alrededor y sigue entero.</figcaption></figure>
@@ -288,22 +299,22 @@ footer p{max-width:34rem;margin:12px auto}
 </div>
 <h3 class="sub">sala segunda · el armario que sueñas</h3><p class="nota" style="margin-bottom:14px">desliza. cada prenda guarda una noche</p>
 <div class="carrete" id="carrete" tabindex="0" aria-label="armario, desliza para ver más">
-<figure><img src="WhatsApp%20Image%202026-12-08%20at%206.14.19%20PM.jpeg" alt="abrigo largo y pantalones de cuero negro en pasarela" width="500" height="720" loading="lazy" decoding="async" class="zoom"><figcaption>abrigo hasta el suelo, cuero que cruje bajito. la noche le abre paso.</figcaption></figure>
-<figure><img src="WhatsApp%20Image%202026-12-08%20at%206.14.18%20PM.jpeg" alt="vestido largo de satén negro con gargantilla y cruz" width="736" height="1158" loading="lazy" decoding="async" class="zoom"><figcaption>satén negro y una cruz en el pecho. la solemnidad de quien no pide permiso.</figcaption></figure>
-<figure><img src="WhatsApp%20Image%202026-12-08%20at%206.14.21%20PM%20%283%29.jpeg" alt="vestido blanco translúcido bajo la lluvia" width="736" height="1253" loading="lazy" decoding="async" class="zoom"><figcaption>de blanco bajo la lluvia, los brazos abiertos. dejarse empapar y llamarlo rezo.</figcaption></figure>
-<figure><img src="WhatsApp%20Image%202026-12-08%20at%206.14.21%20PM%20%284%29.jpeg" alt="vestido lencero negro con encaje" width="567" height="756" loading="lazy" decoding="async" class="zoom"><figcaption>encaje en el borde, como una orilla que se muerde.</figcaption></figure>
-<figure><img src="WhatsApp%20Image%202026-12-08%20at%206.14.15%20PM%20%281%29.jpeg" alt="blusa asimétrica de tul negro drapeado" width="736" height="1308" loading="lazy" decoding="async" class="zoom"><figcaption>tul que se enreda y respira. una sombra con forma de cuerpo.</figcaption></figure>
-<figure><img src="WhatsApp%20Image%202026-12-08%20at%206.14.15%20PM.jpeg" alt="pantalón acampanado de cuero negro con drapeado" width="736" height="1104" loading="lazy" decoding="async" class="zoom"><figcaption>cuero que cae en campana. cada paso suena a página que se pasa.</figcaption></figure>
-<figure><img src="WhatsApp%20Image%202026-12-08%20at%206.14.18%20PM%20%281%29.jpeg" alt="sastrería gris con volados y cintas negras sueltas" width="736" height="1308" loading="lazy" decoding="async" class="zoom"><figcaption>cintas sueltas y sastrería sombría. caminar como quien se despide.</figcaption></figure>
-<figure><img src="WhatsApp%20Image%202026-12-08%20at%206.14.20%20PM%20%282%29.jpeg" alt="stilettos negros pisando un charco" width="736" height="414" loading="lazy" decoding="async" class="zoom"><figcaption>tacones sobre el charco. salpicar también es una forma de decir aquí estoy.</figcaption></figure>
+<figure><div class="prenda-box"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.19%20PM.jpeg" alt="abrigo largo y pantalones de cuero negro en pasarela" width="500" height="720" loading="lazy" decoding="async" class="zoom"></div><figcaption>abrigo hasta el suelo, cuero que cruje bajito. la noche le abre paso.</figcaption></figure>
+<figure><div class="prenda-box"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.18%20PM.jpeg" alt="vestido largo de satén negro con gargantilla y cruz" width="736" height="1158" loading="lazy" decoding="async" class="zoom"></div><figcaption>satén negro y una cruz en el pecho. la solemnidad de quien no pide permiso.</figcaption></figure>
+<figure><div class="prenda-box"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.21%20PM%20%283%29.jpeg" alt="vestido blanco translúcido bajo la lluvia" width="736" height="1253" loading="lazy" decoding="async" class="zoom"></div><figcaption>de blanco bajo la lluvia, los brazos abiertos. dejarse empapar y llamarlo rezo.</figcaption></figure>
+<figure><div class="prenda-box"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.21%20PM%20%284%29.jpeg" alt="vestido lencero negro con encaje" width="567" height="756" loading="lazy" decoding="async" class="zoom"></div><figcaption>encaje en el borde, como una orilla que se muerde.</figcaption></figure>
+<figure><div class="prenda-box"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.15%20PM%20%281%29.jpeg" alt="blusa asimétrica de tul negro drapeado" width="736" height="1308" loading="lazy" decoding="async" class="zoom"></div><figcaption>tul que se enreda y respira. una sombra con forma de cuerpo.</figcaption></figure>
+<figure><div class="prenda-box"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.15%20PM.jpeg" alt="pantalón acampanado de cuero negro con drapeado" width="736" height="1104" loading="lazy" decoding="async" class="zoom"></div><figcaption>cuero que cae en campana. cada paso suena a página que se pasa.</figcaption></figure>
+<figure><div class="prenda-box"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.18%20PM%20%281%29.jpeg" alt="sastrería gris con volados y cintas negras sueltas" width="736" height="1308" loading="lazy" decoding="async" class="zoom"></div><figcaption>cintas sueltas y sastrería sombría. caminar como quien se despide.</figcaption></figure>
+<figure><div class="prenda-box"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.20%20PM%20%282%29.jpeg" alt="stilettos negros pisando un charco" width="736" height="414" loading="lazy" decoding="async" class="zoom"></div><figcaption>tacones sobre el charco. salpicar también es una forma de decir aquí estoy.</figcaption></figure>
 </div>
 <div class="ctrl"><button type="button" class="terc" id="ant" aria-label="anterior">‹</button><button type="button" class="terc" id="sig" aria-label="siguiente">›</button></div>
 <h3 class="sub">sala tercera · espejos y pantallas</h3>
 <div class="polas">
 <figure class="pola" style="--r:-2deg"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.16%20PM%20%282%29.jpeg" alt="crash de david cronenberg, edición criterion" width="736" height="914" loading="lazy" decoding="async" class="zoom"><figcaption>metal torcido, cicatrices tibias y el deseo chocando contra el cromo.</figcaption></figure>
 <figure class="pola" style="--r:2deg"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.16%20PM%20%281%29.jpeg" alt="dead ringers, afiche" width="736" height="1104" loading="lazy" decoding="async" class="zoom"><figcaption>dos rostros idénticos partidos por el mismo bisturí carmesí.</figcaption></figure>
-<figure class="pola h" style="--r:-1deg"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.20%20PM.jpeg" alt="videodrome: to become the new flesh, you first have to kill the old flesh" width="735" height="395" loading="lazy" decoding="async" class="zoom"><figcaption>para volverse la nueva carne primero hay que matar la carne vieja.</figcaption></figure>
-<figure class="pola h" style="--r:3deg"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.20%20PM%20%281%29.jpeg" alt="pareja de negro en un pasillo dorado lleno de cuadros" width="736" height="414" loading="lazy" decoding="async" class="zoom"><figcaption>pasillos dorados, trajes de gala y la sospecha de que la fiesta apenas empieza.</figcaption></figure>
+<figure class="pola" style="--r:-1deg"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.20%20PM.jpeg" alt="videodrome: to become the new flesh, you first have to kill the old flesh" width="735" height="395" loading="lazy" decoding="async" class="zoom"><figcaption>para volverse la nueva carne primero hay que matar la carne vieja.</figcaption></figure>
+<figure class="pola" style="--r:3deg"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.20%20PM%20%281%29.jpeg" alt="pareja de negro en un pasillo dorado lleno de cuadros" width="736" height="414" loading="lazy" decoding="async" class="zoom"><figcaption>pasillos dorados, trajes de gala y la sospecha de que la fiesta apenas empieza.</figcaption></figure>
 <figure class="pola" style="--r:-2deg"><img src="WhatsApp%20Image%202026-12-08%20at%206.14.21%20PM.jpeg" alt="retrato frente al espejo con vestido negro y tacones" width="736" height="981" loading="lazy" decoding="async" class="zoom"><figcaption>el espejo, el vestido negro, la pose. mirarse como quien filma.</figcaption></figure>
 </div></section>
 
@@ -368,12 +379,131 @@ const autoras=[["mariana enriquez","buenos aires · nuestra parte de noche, los 
 $('#estante').innerHTML=autoras.map((a,i)=>`<button type="button" class="lomo" aria-pressed="${i==0}" data-i="${i}">${a[0]}</button>`).join('');
 function lomo(i){const a=autoras[i];$$('.lomo').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('#pagina').innerHTML=`<div class="t">${a[1]}</div><h3>${a[0]}</h3><p>${a[2]}</p>`}
 $$('.lomo').forEach(b=>b.onclick=()=>lomo(+b.dataset.i));lomo(0);
-const discos=[["around the fur","deftones","#7a132c"],["white pony","deftones","#5c0d22"],["grace","jeff buckley","#43101c"],["preacher's daughter","ethel cain","#5c0d22"],["rid of me","pj harvey","#68112a"],["the downward spiral","nine inch nails","#2b0610"],["i let it in and it took everything","loathe","#3d0916"],["let love in","nick cave & the bad seeds","#8a1530"]];
-$('#discos').innerHTML=discos.map(([t,a,c])=>`<button type="button" class="disco" aria-pressed="false" aria-label="${t}, ${a}"><svg viewBox="0 0 120 120" aria-hidden="true"><g class="gira"><circle cx="60" cy="60" r="58" fill="#050304" stroke="#2a1a1f"/><circle cx="60" cy="60" r="48" fill="none" stroke="#1d1215" stroke-width="1.2"/><circle cx="60" cy="60" r="40" fill="none" stroke="#1d1215" stroke-width="1.2"/><circle cx="60" cy="60" r="32" fill="none" stroke="#1d1215" stroke-width="1.2"/><path d="M60 2A58 58 0 0 1 112 34" stroke="#ebe0da22" stroke-width="3" fill="none"/><circle cx="60" cy="60" r="19" fill="${c}" stroke="#cfa261"/><circle cx="60" cy="60" r="3" fill="#080506"/></g></svg><b>${t}</b><small>${a}</small></button>`).join('');
+
+// Vinilos con acabados prensados en colores representativos de cada álbum
+const discos=[
+  {
+    t:"around the fur",a:"deftones · 1997",ed:"vinilo naranja eléctrico & humo",
+    base:"#d94e1f",rim:"#ff8c42",glow:"#e85d2488",
+    splatter:`<path d="M60 4C86 4 109 21 114 46L60 60Z" fill="#180a08" opacity=".62"/><path d="M60 116C34 116 11 99 6 74L60 60Z" fill="#180a08" opacity=".62"/><circle cx="60" cy="60" r="39" fill="none" stroke="#ff9d5c" stroke-width=".9" stroke-dasharray="18 12" opacity=".55"/>`,
+    label:"#140807",labelRing:"#ff8c42",labelArt:`<circle cx="60" cy="60" r="11" fill="none" stroke="#ff8c42" stroke-width=".8"/><text x="60" y="48" text-anchor="middle" fill="#ff9d5c" font-size="3.4" letter-spacing="1.2">DEFTONES</text><text x="60" y="74" text-anchor="middle" fill="#ebe0da" font-size="2.8" letter-spacing=".8">AROUND THE FUR</text>`
+  },
+  {
+    t:"white pony",a:"deftones · 2000",ed:"vinilo blanco hueso & plata",
+    base:"#d9d4d0",rim:"#f5f2ef",glow:"#ebe0da66",
+    splatter:`<circle cx="60" cy="60" r="46" fill="none" stroke="#9b9490" stroke-width="1.2" opacity=".5"/><path d="M22 26Q60 46 98 26" stroke="#857e7a" stroke-width="2" fill="none" opacity=".35"/><path d="M22 94Q60 74 98 94" stroke="#857e7a" stroke-width="2" fill="none" opacity=".35"/>`,
+    label:"#1a1819",labelRing:"#c9c9d1",labelArt:`<path d="M55 56L59 51L64 53L66 57L62 61L57 60Z" fill="#ebe0da"/><text x="60" y="73" text-anchor="middle" fill="#c9c9d1" font-size="3" letter-spacing="1.2">WHITE PONY</text>`
+  },
+  {
+    t:"grace",a:"jeff buckley · 1994",ed:"vinilo azul cobalto & oro",
+    base:"#132a4a",rim:"#28528a",glow:"#2c62ab88",
+    splatter:`<path d="M60 3A57 57 0 0 1 114 42L60 60Z" fill="#091526" opacity=".6"/><path d="M6 78A57 57 0 0 0 60 117L60 60Z" fill="#1e4478" opacity=".65"/><circle cx="60" cy="60" r="35" fill="none" stroke="#cfa261" stroke-width=".7" stroke-dasharray="6 9" opacity=".5"/>`,
+    label:"#cfa261",labelRing:"#0b182b",labelArt:`<text x="60" y="48" text-anchor="middle" fill="#0b182b" font-size="3.4" font-weight="bold" letter-spacing="1.3">JEFF BUCKLEY</text><text x="60" y="74" text-anchor="middle" fill="#0b182b" font-size="3.6" font-style="italic">Grace</text>`
+  },
+  {
+    t:"preacher's daughter",a:"ethel cain · 2022",ed:"vinilo sangre seca & hueso",
+    base:"#5c0d1e",rim:"#8f1832",glow:"#9e193688",
+    splatter:`<path d="M60 3C82 3 102 15 111 34L60 60Z" fill="#d8cbb8" opacity=".42"/><path d="M9 86C18 105 38 117 60 117L60 60Z" fill="#d8cbb8" opacity=".38"/><circle cx="60" cy="60" r="42" fill="none" stroke="#e3c178" stroke-width=".7" opacity=".4"/>`,
+    label:"#ebe0da",labelRing:"#6d1027",labelArt:`<path d="M60 44V53M56.5 47.5H63.5" stroke="#6d1027" stroke-width="1.3"/><text x="60" y="73" text-anchor="middle" fill="#4a0b1b" font-size="2.8" letter-spacing="1">ETHEL CAIN</text>`
+  },
+  {
+    t:"rid of me",a:"pj harvey · 1993",ed:"vinilo rojo bermellón & salpicadura",
+    base:"#a81326",rim:"#d91e36",glow:"#c9182e88",
+    splatter:`<circle cx="34" cy="30" r="4" fill="#120406" opacity=".75"/><circle cx="88" cy="28" r="6" fill="#120406" opacity=".7"/><circle cx="94" cy="84" r="5" fill="#120406" opacity=".75"/><circle cx="28" cy="86" r="3.5" fill="#120406" opacity=".7"/><path d="M18 52L42 58M78 64L104 70" stroke="#120406" stroke-width="2" opacity=".6"/>`,
+    label:"#0d0506",labelRing:"#d91e36",labelArt:`<text x="60" y="48" text-anchor="middle" fill="#ebe0da" font-size="3.4" letter-spacing="1.2">PJ HARVEY</text><text x="60" y="74" text-anchor="middle" fill="#ff6b7d" font-size="3" letter-spacing=".9">RID OF ME</text>`
+  },
+  {
+    t:"the downward spiral",a:"nine inch nails · 1994",ed:"vinilo óxido industrial & ceniza",
+    base:"#3b2d23",rim:"#634c3b",glow:"#785c4788",
+    splatter:`<path d="M60 60m-48 0a48 48 0 1 0 96 0a48 48 0 1 0 -96 0" fill="none" stroke="#8c7258" stroke-width="3" stroke-dasharray="24 14 8 14" opacity=".45"/><path d="M60 60m-33 0a33 33 0 1 0 66 0a33 33 0 1 0 -66 0" fill="none" stroke="#1c140f" stroke-width="2.5" stroke-dasharray="14 10" opacity=".65"/>`,
+    label:"#c4b59b",labelRing:"#261c14",labelArt:`<rect x="52" y="45" width="16" height="5" fill="none" stroke="#261c14" stroke-width=".9"/><text x="60" y="49" text-anchor="middle" fill="#261c14" font-size="3.4" font-weight="bold">NIN</text><text x="60" y="74" text-anchor="middle" fill="#261c14" font-size="2.6" letter-spacing=".6">DOWNWARD SPIRAL</text>`
+  },
+  {
+    t:"i let it in and it took everything",a:"loathe · 2020",ed:"vinilo obsidiana & humo verde",
+    base:"#0b1412",rim:"#1b332d",glow:"#25473e88",
+    splatter:`<path d="M60 4C91 4 116 29 116 60L60 60Z" fill="#23423a" opacity=".45"/><path d="M60 116C29 116 4 91 4 60L60 60Z" fill="#23423a" opacity=".45"/><circle cx="60" cy="60" r="41" fill="none" stroke="#85a39b" stroke-width=".7" stroke-dasharray="4 8" opacity=".45"/>`,
+    label:"#152420",labelRing:"#85a39b",labelArt:`<text x="60" y="48" text-anchor="middle" fill="#cfe0dc" font-size="3.5" letter-spacing="1.6">LOATHE</text><text x="60" y="74" text-anchor="middle" fill="#85a39b" font-size="2.7" letter-spacing=".8">I LET IT IN…</text>`
+  },
+  {
+    t:"let love in",a:"nick cave & the bad seeds · 1994",ed:"vinilo terciopelo borgoña & oro",
+    base:"#470917",rim:"#7a1128",glow:"#8f153088",
+    splatter:`<circle cx="60" cy="60" r="47" fill="none" stroke="#cfa261" stroke-width="1" stroke-dasharray="2 6" opacity=".6"/><path d="M16 40Q60 22 104 40" stroke="#991734" stroke-width="3" fill="none" opacity=".5"/><path d="M16 80Q60 98 104 80" stroke="#991734" stroke-width="3" fill="none" opacity=".5"/>`,
+    label:"#120407",labelRing:"#cfa261",labelArt:`<text x="60" y="48" text-anchor="middle" fill="#e3c178" font-size="3.1" letter-spacing="1">NICK CAVE</text><text x="60" y="74" text-anchor="middle" fill="#ebe0da" font-size="3" font-style="italic">Let Love In</text>`
+  }
+];
+
+$('#discos').innerHTML=discos.map(d=>`
+<button type="button" class="disco" style="--glow:${d.glow}" aria-pressed="false" aria-label="${d.t}, ${d.a}">
+  <svg viewBox="0 0 120 120" aria-hidden="true">
+    <g class="gira">
+      <circle cx="60" cy="60" r="57" fill="${d.base}" stroke="${d.rim}" stroke-width="1.6"/>
+      ${d.splatter}
+      <circle cx="60" cy="60" r="51" fill="none" stroke="#00000055" stroke-width="1"/>
+      <circle cx="60" cy="60" r="44" fill="none" stroke="#ffffff18" stroke-width=".9"/>
+      <circle cx="60" cy="60" r="37" fill="none" stroke="#00000055" stroke-width="1"/>
+      <circle cx="60" cy="60" r="30" fill="none" stroke="#ffffff18" stroke-width=".9"/>
+      <path d="M60 4A56 56 0 0 1 112 36" stroke="#ffffff33" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <path d="M60 116A56 56 0 0 1 8 84" stroke="#ffffff22" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <circle cx="60" cy="60" r="21" fill="${d.label}" stroke="${d.labelRing}" stroke-width="1.3"/>
+      ${d.labelArt}
+      <circle cx="60" cy="60" r="3.2" fill="#080506" stroke="${d.labelRing}" stroke-width=".8"/>
+    </g>
+  </svg>
+  <b>${d.t}</b>
+  <small>${d.a}</small>
+  <span class="edicion">${d.ed}</span>
+</button>`).join('');
 $$('.disco').forEach(d=>d.onclick=()=>{const on=!d.classList.contains('on');d.classList.toggle('on',on);d.setAttribute('aria-pressed',on)});
-const listas=["la represión es una madre que devora","quiero amar en la medida que lo haría…","inmersión, ruego y ruinas","venas sobresalientes","penetración más allá del velo de la carne","muerdo y saboreo pulsión, metal y…","ascenso de las cenizas","eros es el verbo de la sensibilidad…","gata, vampira, brujita","énfasis en bellucci","rubia sol, morena luna","ensanchándome el pecho","braman, rugen y estrujan el alma","de los colmillos cuelga mi sangre","chirridos metálicos","madre, bendita tú eres","caladas en tornamesas","sagrada, obscena, flamenca","de sangre lynchiana","arañazos y brotes de coágulos","vórtice de distorsión","embestida por dagas y puñales","desgarros y fisuras","qué se puede hacer salvo ver películas","vértebras retorcidas en una danza visceral","876 hey, nana","dulce introducción al caos","her beauty, her fantastic, demoniac…","embebida de new york","directed by chantal akerman & agnès…","marcas de labial en copas de vino y éric…","cursed divine is slowly rotting away…","existir es una excepción que exig…","frótame hasta que sangre","live at sin-é","a la mujer de la nouvelle vague","nuestra parte de noche de mariana…","you're home","dame una calada y fúmame entera","los peligros de fumar en la cama","ira desmedida","de ataúdes, podredumbre y…","extractos del diario de baudelaire","mi filmoteca: wong kar wai ✧"];
-$('#misal').innerHTML=listas.map(l=>`<li>${l}</li>`).join('');
-$('#bm').onclick=()=>{const i=azar(listas);$$('#misal li').forEach((e,j)=>{e.hidden=false;e.classList.toggle('on',i===j)});$('#buscar').value='';$('#om').textContent=`${i+1}. ${listas[i]}`;$$('#misal li')[i].scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})};
+
+// 44 playlists reales de Mary con enlaces directos a Spotify
+const listas=[
+  ["la represión es una madre que devora","https://open.spotify.com/playlist/2SI8yBNigUHwvXfampxWsP?si=2d59c832152d41e8"],
+  ["quiero amar en la medida que lo haría un loco","https://open.spotify.com/playlist/5K5YKLWnD1NXNTDlnSFBdV?si=fbbac6b296a34f5a"],
+  ["inmersión, ruego y ruinas","https://open.spotify.com/playlist/1B4YgTx7qzo1QtSFbHp7nh?si=9128295572a94903"],
+  ["venas sobresalientes","https://open.spotify.com/playlist/3k67gr69Kop8QcMbOPo0M0?si=e9e51bb8550644f5"],
+  ["penetración más allá del velo de la carne","https://open.spotify.com/playlist/6OIkzmsTfkN7SLRhuiT0mI?si=62c575b68d7e4164"],
+  ["muerdo y saboreo pulsión, metal y espina dorsal","https://open.spotify.com/playlist/2JRyInMQaVWUtrkc6L0Fh2?si=de0e3732f5384838"],
+  ["ascenso de las cenizas","https://open.spotify.com/playlist/5ck3DEhaBkdrGzYV6f2MlE?si=3a2f6e1b1ec2496a"],
+  ["eros es el verbo de la sensibilidad articulada","https://open.spotify.com/playlist/2BYVHSWKn6M8rjQG6WvWR9?si=2d59c832152d41e8"],
+  ["gata, vampira, brujita","https://open.spotify.com/playlist/0fE7FYPhwYD3jnl55gEPXF?si=b9019879f3f34f64"],
+  ["énfasis en bellucci","https://open.spotify.com/playlist/16KmkluL83C1IjuCiQRDCa?si=faec692a413f42b8"],
+  ["rubia sol, morena luna","https://open.spotify.com/playlist/79EecBoAnZOp7LJLOvp8wp?si=cec80c2027584686"],
+  ["ensanchándome el pecho","https://open.spotify.com/playlist/1DzPrSYlJ8j97wvBlnQi3Y?si=ce7496e7de5d4637"],
+  ["braman, rugen y estrujan el alma","https://open.spotify.com/playlist/52iS4tSPvcwmH1JObVCG7A?si=b72063e3430347c5"],
+  ["de los colmillos cuelga mi sangre","https://open.spotify.com/playlist/0U9F4yKOGxWwkH3bGUlpaJ?si=ef2c65ff78bf48a8"],
+  ["chirridos metálicos","https://open.spotify.com/playlist/4Z2KEypG3fsCFkbfjTABLE?si=5ba736e24fda4634"],
+  ["madre, bendita tú eres","https://open.spotify.com/playlist/2RF0qmiLRjPz8uYrVmMJ18?si=d48fd269bb08419d"],
+  ["caladas en tornamesas","https://open.spotify.com/playlist/25Ulo2mNE7kXp98UVlDOMT?si=c033c5abcd394a1a"],
+  ["sagrada, obscena, flamenca","https://open.spotify.com/playlist/7lY6g5c7UEHWhMD2pGHcTT?si=db91d281e94c4f6f"],
+  ["de sangre lynchiana","https://open.spotify.com/playlist/2j272qVHKYAiOsZyl6FIcA?si=0448709590d94635"],
+  ["arañazos y brotes de coágulos","https://open.spotify.com/playlist/2RgBrEqlAffd7kyxGJ1LMw?si=04c57fbcd3eb4311"],
+  ["vórtice de distorsión","https://open.spotify.com/playlist/45gGHRx0mGGS17tYs1DtkK?si=98ed3f272bf74172"],
+  ["embestida por dagas y puñales","https://open.spotify.com/playlist/0K9O2Oe83jfME61RdxGL4X?si=cffb85843bc14295"],
+  ["desgarros y fisuras","https://open.spotify.com/playlist/3URibPuV0WR3Dg6lxF3D9K?si=d84a493efea6483a"],
+  ["qué se puede hacer salvo ver películas","https://open.spotify.com/playlist/5a1v4KletfjE1YXT1zgfdu?si=ce478f04b7994b30"],
+  ["vértebras retorcidas en una danza visceral","https://open.spotify.com/playlist/1AU9QRr8YECzbOAV5aprxP?si=587f52c404a44420"],
+  ["ʚ♡⃛ɞ hey, nana","https://open.spotify.com/playlist/16LDWo2JZDDgam6uFGc3BE?si=e20c29f9b1364cca"],
+  ["dulce introducción al caos","https://open.spotify.com/playlist/2JXefHUZKGVDIJIirrpuun?si=050ef6b61522472d"],
+  ["her beauty, her fantastic, demoniacal beauty","https://open.spotify.com/playlist/30zr2FexO2Hem5oxnasN3b?si=ebf8b9d594b64d26"],
+  ["embebida de new york","https://open.spotify.com/playlist/1GfHDhi4YJTMbHzGYLMbso?si=9ca18d23eacb4b88"],
+  ["directed by chantal akerman & agnès varda","https://open.spotify.com/playlist/1Yziihr1qDA6agchZPszBk?si=2264aaf0b4f740ff"],
+  ["marcas de labial en copas de vino y éric rohmer","https://open.spotify.com/playlist/0ppjlvMGCJYKzTrssU4dpP?si=784115c6c65f4df2"],
+  ["cursed divine is slowly rotting away inside me","https://open.spotify.com/playlist/2PWlTsMulJ6IC0HaXzKl8F?si=b21164851ec44a55"],
+  ["existir es una excepción que exige belleza","https://open.spotify.com/playlist/5uqWkpwo93pdrcDj60LdHT?si=1671bfa19c344361"],
+  ["frótame hasta que sangre","https://open.spotify.com/playlist/3Fo7q5wFnfyThFrf7pWjbI?si=1fd521c124754e1c"],
+  ["live at sin-é","https://open.spotify.com/playlist/5f4okAIa7gZHw8u3qAwKeo?si=3766be5c0ed24893"],
+  ["a la mujer de la nouvelle vague","https://open.spotify.com/playlist/4rtDw2jBlwttK094yH7DPF?si=715155aec9f947d8"],
+  ["nuestra parte de noche de mariana enriquez","https://open.spotify.com/playlist/3vmpY1WsAdX52etudkksra?si=3f19069bf0014831"],
+  ["you're home","https://open.spotify.com/playlist/14Cr59WRNgFG7CFW5aAHcV?si=0c1d1c8c80cf42ed"],
+  ["dame una calada y fúmame entera","https://open.spotify.com/playlist/2Omlls48y5FU4HW7aM1cnY?si=351dfd6e4b434dd2"],
+  ["los peligros de fumar en la cama","https://open.spotify.com/playlist/5fABVxefRq1EEsQLii8Y2c?si=1528e4efc9ae44c7"],
+  ["ira desmedida","https://open.spotify.com/playlist/4Udr2yvJq5ICGLnTgLBdIx?si=8d63ae89ec5e4236"],
+  ["de ataúdes, podredumbre y descomposición","https://open.spotify.com/playlist/5yPB7vZLRpGgTT4sSuICFZ?si=03030ffd0b29406b"],
+  ["extractos del diario de baudelaire","https://open.spotify.com/playlist/3KfYyY1ZdWmQcyO74KnEYC?si=e982257390ac4ed4"],
+  ["mi filmoteca: wong kar wai ✧","https://open.spotify.com/playlist/6FhH9Mf7ICCRu4C9kZibfs?si=e24f00cf382c4fe6"]
+];
+$('#misal').innerHTML=listas.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener"><span>${t}</span><span class="ext">↗</span></a></li>`).join('');
+$('#bm').onclick=()=>{const i=azar(listas);$$('#misal li').forEach((e,j)=>{e.hidden=false;e.classList.toggle('on',i===j)});$('#buscar').value='';$('#om').innerHTML=`<a href="${listas[i][1]}" target="_blank" rel="noopener">${i+1}. ${listas[i][0]} ↗</a>`;$$('#misal li')[i].scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})};
 $('#buscar').oninput=e=>{const q=e.target.value.trim().toLowerCase();$$('#misal li').forEach(li=>li.hidden=q&&!li.textContent.toLowerCase().includes(q))};
 // rosetón
 let s='<circle r="97" fill="#050304" stroke="#cfa261" stroke-width="1.5"/><g class="g1">';

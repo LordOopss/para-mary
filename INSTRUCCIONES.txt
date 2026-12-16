@@ -1,0 +1,8 @@
+PARA MARY — JARDÍN
+1. El ZIP contiene la página actual y sus fotos.
+2. Antes de publicar, confirma con Arpita Tech AI el permiso de redistribución: el README invita a usar/remixar con crédito, pero no se encontró licencia general explícita.
+3. Sube index.html, love-flower.html y love-flower-original.html a la raíz del repositorio. Conserva las fotos existentes.
+4. Commit changes y espera GitHub Pages.
+5. Abre capítulo V > jardín. Pulsa hacer florecer. Espera unos 30 segundos. Prueba repetir y volver.
+La flor original es una rosa-peonía. No se modificó su motor ni se añadió un lirio. El mensaje final usa un temporizador aproximado.
+Créditos: Arpita Tech AI, https://github.com/Argupta99/creative-code-reels/tree/main/love-words-flower

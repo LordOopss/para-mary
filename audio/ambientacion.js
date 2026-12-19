@@ -49,8 +49,9 @@
   a.src=source.href; a.preload='none';a.loop=true; a.hidden=true;
   a.setAttribute('playsinline','');
   document.body.append(a);
-  let volume=.12, optedOut=false, playing=false, starting=false, serial=0, ctx=null, gain=null, fadeTimer=0, pauseTimer=0;
+  let volume=.12, optedOut=false, playing=false, starting=false, serial=0, ctx=null, gain=null, fadeTimer=0, pauseTimer=0, autoPending=true, autoTimer=0;
   try { const saved=localStorage.getItem('mary-ambient-volume'); if(saved!==null && Number.isFinite(+saved))volume=Math.min(1,Math.max(0,+saved)); optedOut=localStorage.getItem('mary-ambient-paused')==='1'; }catch{}
+  autoPending=!optedOut;
   slider.value=Math.round(volume*100);volumeLabel.textContent=slider.value+'%';
   function rememberPause(){try{localStorage.setItem('mary-ambient-paused',optedOut?'1':'0')}catch{}}
   function paint(message){
@@ -89,44 +90,69 @@
       }catch{}
     }
   }
-  function begin(manual=false){
-    if(manual){optedOut=false;rememberPause();}
-    if(optedOut||playing||starting)return;
-    clearTimeout(pauseTimer);
+  function begin(manual=false, fromGesture=false){
+    if(manual){optedOut=false;rememberPause();autoPending=false;}
+    if(optedOut||playing||(starting&&!fromGesture))return;
+    clearTimeout(pauseTimer);clearTimeout(autoTimer);
     const s=++serial;
-    setup(); fade(0,0);
+    setup();fade(0,0);
     starting=true;paint();
-    // Both activation-sensitive calls occur synchronously within the user gesture.
-    const resumed=ctx?ctx.resume():Promise.resolve();
-    const played=a.play();
+
+    function unable(){
+      if(s!==serial)return;
+      clearTimeout(autoTimer);++serial;
+      a.pause();starting=false;playing=false;
+      paint(a.error?'audio no disponible':autoPending?'sonido al tocar la página':'toca para escuchar');
+    }
+    // On supported browsers this can resolve on load. If the audio context is
+    // blocked, the next real click/activation retries both calls synchronously.
+    let resumed, played;
+    try{
+      resumed=ctx?ctx.resume():Promise.resolve();
+      played=a.play();
+    }catch(e){unable();return;}
+    if(!fromGesture && ctx){
+      autoTimer=setTimeout(()=>{
+        if(s===serial && ctx.state==='suspended')unable();
+      },900);
+    }
     Promise.all([resumed,played]).then(()=>{
       if(s!==serial)return;
+      clearTimeout(autoTimer);autoPending=false;
       starting=false;playing=true;paint();fade(volume,2.7);
-    }).catch(()=>{
-      if(s!==serial)return;
-      a.pause();starting=false;playing=false;paint(a.error?'audio no disponible':'toca para escuchar');
-    });
+    }).catch(unable);
   }
   function stop(manual=false,immediate=false){
     if(manual){optedOut=true;rememberPause();}
-    ++serial;clearTimeout(pauseTimer);
+    autoPending=false;
+    ++serial;clearTimeout(pauseTimer);clearTimeout(autoTimer);
     playing=false;starting=false;paint();
     fade(0,immediate?0:.25);
     if(immediate||a.paused){a.pause();}
     else pauseTimer=setTimeout(()=>a.pause(),280);
   }
-  playBtn.addEventListener('click',()=>playing||starting?stop(true):begin(true));
+  playBtn.addEventListener('click',()=>playing||starting?stop(true):begin(true,true));
   settings.addEventListener('click',()=>{panel.hidden=!panel.hidden;settings.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)slider.focus();});
   root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){panel.hidden=true;settings.setAttribute('aria-expanded','false');settings.focus();}});
   slider.addEventListener('input',()=>{volume=Number(slider.value)/100;volumeLabel.textContent=slider.value+'%';try{localStorage.setItem('mary-ambient-volume',String(volume))}catch{}if(playing)fade(volume,.12);});
-  // Start only on the intentional entrance gesture; reloading an already-unlocked site stays quiet.
-  ['cruzar','directo'].forEach(id=>document.getElementById(id)?.addEventListener('click',()=>begin(),{capture:true}));
+  function spotifyLink(target){
+    const link=target?.closest?.('a[href]');
+    try{return !!link && new URL(link.href).hostname==='open.spotify.com';}catch{return false;}
+  }
   document.addEventListener('click',e=>{
-    const link=e.target.closest?.('a[href]');
-    if(!link)return;
-    try{if(new URL(link.href).hostname==='open.spotify.com')stop(false,true);}catch{}
+    if(spotifyLink(e.target)){stop(false,true);return;}
+    if(!autoPending||optedOut||playing||root.contains(e.target))return;
+    begin(false,true);
   },true);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden && (playing||starting))stop(false,true);});
+  document.addEventListener('keydown',e=>{
+    if(!autoPending||optedOut||playing||e.repeat||root.contains(e.target)||spotifyLink(e.target))return;
+    if(e.key==='Enter'||e.key===' ')begin(false,true);
+  },true);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden && (playing||starting))stop(false,true);
+    else if(!document.hidden&&autoPending&&!playing&&!starting)begin();
+  });
   a.addEventListener('error',()=>{if(playing||starting){stop(false,true);paint('audio no disponible');}});
   paint();
+  if(autoPending&&!document.hidden)begin();
 })();

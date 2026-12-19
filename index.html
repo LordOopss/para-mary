@@ -680,5 +680,6 @@ frases.forEach((f,i)=>{const b=document.createElement('button');b.type='button';
 let luces=leer('mary-velas-v2',[false,false,false]);if(!Array.isArray(luces))luces=[false,false,false];function fraseVelas(){$('#velas-frase').textContent=luces.filter(Boolean).length===3?'que la vida nos encuentre del mismo lado de la luz.':'hay luces que merecen quedarse encendidas.'};['por ti','por nosotros','por lo que vendrá'].forEach((t,i)=>{const d=document.createElement('div'),b=document.createElement('button'),l=document.createElement('small');b.type='button';b.className='vela';b.setAttribute('aria-label',t);b.setAttribute('aria-pressed',String(!!luces[i]));l.textContent=t;b.onclick=()=>{luces[i]=!luces[i];b.setAttribute('aria-pressed',String(luces[i]));guardar('mary-velas-v2',luces);fraseVelas()};d.append(b,l);$('#velas-v2').append(d)});fraseVelas();
 actualizarCap('portada');dentro?entrar():mostrarPorton();
 </script>
+<script src="audio/ambientacion.js" defer></script>
 </body>
 </html>

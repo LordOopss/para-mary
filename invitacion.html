@@ -1,4 +1,395 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>correspondencia privada · mary</title><meta property="og:title" content="preludio a una devoción · mary"><meta property="og:description" content="dos ciudades. una misma historia. 25 · XII · 2026"><meta property="og:image" content="https://lordoopss.github.io/para-mary/invitacion-preview.jpg"><meta property="og:url" content="https://lordoopss.github.io/para-mary/invitacion.html"><meta property="og:type" content="website"><style>
-*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 35%,#421625,#10090e 65%);color:#e8d9c5;font-family:Georgia,serif;display:grid;place-items:center;padding:28px 16px;text-align:center}main{width:min(100%,520px)}small{letter-spacing:.24em;color:#c4a589}h1{font-weight:normal;font-style:italic;font-size:clamp(28px,7vw,46px);margin:20px 0}p{line-height:1.65}button,a{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}#envelope{position:relative;width:100%;aspect-ratio:1.65;border:1px solid #98765e;background:linear-gradient(145deg,#3b202b,#170e15);margin:32px 0 12px;perspective:800px;box-shadow:0 20px 60px #0008}#envelope:before{content:'';position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.7%,#98765e 50%,transparent 50.3%),linear-gradient(-32deg,transparent 49.7%,#98765e 50%,transparent 50.3%)}.flap{position:absolute;inset:0;background:linear-gradient(#492632,#24121d);clip-path:polygon(0 0,100% 0,50% 66%);transform-origin:top;transition:transform 1s}.seal{position:absolute;top:65%;left:50%;transform:translate(-50%,-50%);border-radius:50%;width:68px;height:68px;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#a74a5e,#62142c 60%,#340b18);border:3px double #bd7880;font-size:30px;box-shadow:0 4px 12px #0008;transition:opacity .5s}.opened .flap{transform:rotateX(170deg)}.opened .seal{opacity:0}.clock{display:flex;justify-content:center;gap:12px;margin:22px 0}.clock div{min-width:54px}.clock b{display:block;font-size:32px;font-weight:normal;font-variant-numeric:tabular-nums}.clock span{font-size:11px;color:#c4a589}.letter{background:#e5d6bd;color:#40232c;padding:28px 24px;border:5px double #a4896c;animation:rise 1.2s ease both}.letter h2{font-style:italic;font-weight:normal;font-size:34px}.key{display:inline-block;text-decoration:none;border:1px solid #9d795e;padding:14px 22px;margin-top:20px}.key svg{display:block;margin:0 auto 12px;width:110px} [hidden]{display:none!important}@keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head><body><main><small>25 · XII · MMXXVI</small><h1>preludio a una devoción</h1><p>correspondencia privada · para mary</p><section id="waiting"><div class="clock" aria-label="cuenta regresiva"><div><b id="d">00</b><span>días</span></div><div><b id="h">00</b><span>horas</span></div><div><b id="m">00</b><span>minutos</span></div><div><b id="s">00</b><span>segundos</span></div></div><p id="hint">hay una puerta que espera su propia noche.</p></section><button id="envelope" disabled aria-label="abrir el sello de lacre"><span class="flap"></span><span class="seal">m †</span></button><p id="instruction">el lacre se abrirá en navidad.</p><section id="letter" class="letter" hidden><small style="color:#794052">❦ &nbsp; una invitación &nbsp; ❦</small><h2>mary,</h2><p>esta noche quisiera llevarte a un lugar que no aparece en ningún mapa.</p><p>un lugar construido con las cosas que amas, las palabras que me has confiado y los pequeños fragmentos de ti que he ido guardando.</p><p>no importa cuántos kilómetros nos separen. esta noche, déjame llevarte de la mano.</p><p><i>juanma.</i></p></section><a id="key" class="key" href="./index.html" hidden><svg viewBox="0 0 150 60" fill="none" stroke="currentColor" stroke-width="3"><circle cx="28" cy="30" r="19"/><circle cx="28" cy="30" r="10"/><path d="M47 30H140V45H130V36H120V30"/></svg>cruzar el umbral</a></main><script>
-const target=Date.parse('2026-12-25T00:00:00-05:00'),preview=new URLSearchParams(location.search).get('preview')==='1',env=document.getElementById('envelope');function tick(){let t=Math.max(0,Math.ceil((target-Date.now())/1000));for(const [id,v] of [['d',Math.floor(t/86400)],['h',Math.floor(t/3600)%24],['m',Math.floor(t/60)%60],['s',t%60]])document.getElementById(id).textContent=String(v).padStart(2,'0');if(!t||preview){env.disabled=false;document.getElementById('waiting').hidden=true;document.getElementById('instruction').textContent=preview?'modo de prueba · toca el lacre':'toca el lacre para abrir.';clearInterval(timer)}}const timer=setInterval(tick,1000);tick();env.addEventListener('click',()=>{env.classList.add('opened');env.disabled=true;document.getElementById('instruction').hidden=true;setTimeout(()=>{document.getElementById('letter').hidden=false;document.getElementById('key').hidden=false;document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'center'})},matchMedia('(prefers-reduced-motion: reduce)').matches?0:850)});
-</script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>correspondencia privada · mary</title>
+
+    <meta property="og:title" content="preludio a una devoción · mary">
+    <meta property="og:description" content="dos ciudades. una misma historia. 24 · XII · 2026">
+    <meta property="og:image" content="https://lordoopss.github.io/para-mary/invitacion-preview.jpg">
+    <meta property="og:url" content="https://lordoopss.github.io/para-mary/invitacion.html">
+    <meta property="og:type" content="website">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100svh;
+            background: radial-gradient(
+                ellipse at 50% 35%,
+                #421625,
+                #10090e 65%
+            );
+            color: #e8d9c5;
+            font-family: Georgia, serif;
+            display: grid;
+            place-items: center;
+            padding: 28px 16px;
+            text-align: center;
+        }
+
+        main {
+            width: min(100%, 520px);
+        }
+
+        small {
+            letter-spacing: .24em;
+            color: #c4a589;
+        }
+
+        h1 {
+            font-weight: normal;
+            font-style: italic;
+            font-size: clamp(28px, 7vw, 46px);
+            margin: 20px 0;
+        }
+
+        p {
+            line-height: 1.65;
+        }
+
+        button, a {
+            font: inherit;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            cursor: default;
+        }
+
+        #envelope {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1.65;
+            border: 1px solid #98765e;
+            background: linear-gradient(145deg, #3b202b, #170e15);
+            margin: 32px 0 12px;
+            perspective: 800px;
+            box-shadow: 0 20px 60px #0008;
+        }
+
+        #envelope:before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(
+                    32deg,
+                    transparent 49.7%,
+                    #98765e 50%,
+                    transparent 50.3%
+                ),
+                linear-gradient(
+                    -32deg,
+                    transparent 49.7%,
+                    #98765e 50%,
+                    transparent 50.3%
+                );
+        }
+
+        .flap {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(#492632, #24121d);
+            clip-path: polygon(0 0, 100% 0, 50% 66%);
+            transform-origin: top;
+            transition: transform 1s;
+        }
+
+        .seal {
+            position: absolute;
+            top: 65%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            width: 68px;
+            height: 68px;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(
+                circle at 35% 25%,
+                #a74a5e,
+                #62142c 60%,
+                #340b18
+            );
+            border: 3px double #bd7880;
+            font-size: 30px;
+            box-shadow: 0 4px 12px #0008;
+            transition: opacity .5s;
+        }
+
+        .opened .flap {
+            transform: rotateX(170deg);
+        }
+
+        .opened .seal {
+            opacity: 0;
+        }
+
+        .clock {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 22px 0;
+        }
+
+        .clock div {
+            min-width: 54px;
+        }
+
+        .clock b {
+            display: block;
+            font-size: 32px;
+            font-weight: normal;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .clock span {
+            font-size: 11px;
+            color: #c4a589;
+        }
+
+        .letter {
+            background: #e5d6bd;
+            color: #40232c;
+            padding: 28px 24px;
+            border: 5px double #a4896c;
+            animation: rise 1.2s ease both;
+        }
+
+        .letter h2 {
+            font-style: italic;
+            font-weight: normal;
+            font-size: 34px;
+        }
+
+        .key {
+            display: inline-block;
+            text-decoration: none;
+            border: 1px solid #9d795e;
+            padding: 14px 22px;
+            margin-top: 20px;
+        }
+
+        .key svg {
+            display: block;
+            margin: 0 auto 12px;
+            width: 110px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+
+        <small>24 · XII · MMXXVI</small>
+
+        <h1>preludio a una devoción</h1>
+
+        <p>correspondencia privada · para mary</p>
+
+        <section id="waiting">
+
+            <div class="clock" aria-label="cuenta regresiva">
+
+                <div>
+                    <b id="d">00</b>
+                    <span>días</span>
+                </div>
+
+                <div>
+                    <b id="h">00</b>
+                    <span>horas</span>
+                </div>
+
+                <div>
+                    <b id="m">00</b>
+                    <span>minutos</span>
+                </div>
+
+                <div>
+                    <b id="s">00</b>
+                    <span>segundos</span>
+                </div>
+
+            </div>
+
+            <p id="hint">
+                hay una puerta que espera su propia noche.
+            </p>
+
+        </section>
+
+        <button
+            id="envelope"
+            disabled
+            aria-label="abrir el sello de lacre"
+        >
+            <span class="flap"></span>
+            <span class="seal">m †</span>
+        </button>
+
+        <p id="instruction">
+            el lacre se abrirá en nochebuena.
+        </p>
+
+        <section id="letter" class="letter" hidden>
+
+            <small style="color:#794052">
+                ❦ &nbsp; una invitación &nbsp; ❦
+            </small>
+
+            <h2>mary,</h2>
+
+            <p>
+                esta noche quisiera llevarte a un lugar
+                que no aparece en ningún mapa.
+            </p>
+
+            <p>
+                un lugar construido con las cosas que amas,
+                las palabras que me has confiado y los
+                pequeños fragmentos de ti que he ido guardando.
+            </p>
+
+            <p>
+                no importa cuántos kilómetros nos separen.
+                esta noche, déjame llevarte de la mano.
+            </p>
+
+            <p><i>juanma.</i></p>
+
+        </section>
+
+        <a id="key" class="key" href="./index.html" hidden>
+
+            <svg
+                viewBox="0 0 150 60"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+            >
+                <circle cx="28" cy="30" r="19"/>
+                <circle cx="28" cy="30" r="10"/>
+                <path d="M47 30H140V45H130V36H120V30"/>
+            </svg>
+
+            cruzar el umbral
+
+        </a>
+
+    </main>
+
+    <script>
+
+        // 24 de diciembre de 2026
+        // 12:00 a. m., hora de Colombia (UTC-5).
+
+        const target = Date.parse(
+            '2026-12-24T00:00:00-05:00'
+        );
+
+        const preview = new URLSearchParams(
+            location.search
+        ).get('preview') === '1';
+
+        const env = document.getElementById('envelope');
+
+        function tick() {
+
+            let t = Math.max(
+                0,
+                Math.ceil((target - Date.now()) / 1000)
+            );
+
+            const valores = [
+                ['d', Math.floor(t / 86400)],
+                ['h', Math.floor(t / 3600) % 24],
+                ['m', Math.floor(t / 60) % 60],
+                ['s', t % 60]
+            ];
+
+            for (const [id, v] of valores) {
+
+                document.getElementById(id).textContent =
+                    String(v).padStart(2, '0');
+
+            }
+
+            if (!t || preview) {
+
+                env.disabled = false;
+
+                document.getElementById('waiting').hidden = true;
+
+                document.getElementById('instruction').textContent =
+                    preview
+                    ? 'modo de prueba · toca el lacre'
+                    : 'toca el lacre para abrir.';
+
+                clearInterval(timer);
+            }
+        }
+
+        const timer = setInterval(tick, 1000);
+
+        tick();
+
+        env.addEventListener('click', () => {
+
+            env.classList.add('opened');
+
+            env.disabled = true;
+
+            document.getElementById('instruction').hidden = true;
+
+            setTimeout(() => {
+
+                document.getElementById('letter').hidden = false;
+
+                document.getElementById('key').hidden = false;
+
+                document.getElementById('letter').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+
+            }, matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches ? 0 : 850);
+
+        });
+
+    </script>
+
+</body>
+</html>

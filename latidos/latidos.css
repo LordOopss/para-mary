@@ -1,0 +1,22 @@
+.mary-latido{box-sizing:border-box;text-align:center;color:#e9d9d5;font-family:var(--texto,Georgia,serif);margin:1rem auto;display:flex;flex-direction:column;align-items:center;gap:.35rem}
+.mary-latido[hidden],.mary-latido [hidden]{display:none!important}
+.mary-latido .ml-intro{display:block;font-style:italic;color:#c9adb7;font-size:.95rem}
+.mary-latido .ml-boton{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border:1px solid #a94e67;border-radius:999px;background:#36101d;color:#f3dadf;padding:.35rem 1rem;min-height:44px;font:inherit;cursor:pointer;transition:background .25s,box-shadow .25s;box-shadow:0 0 16px #a11d3a25}
+.mary-latido .ml-boton:not(:disabled):hover{background:#70213b;box-shadow:0 0 25px #a11d3a60}
+.mary-latido .ml-boton:focus-visible,.mary-latido .ml-desvincular:focus-visible{outline:2px solid #e3c178;outline-offset:4px}
+.mary-latido .ml-boton:disabled{opacity:.65;cursor:default}
+.mary-latido .ml-corazon{font-size:1.65rem;line-height:1;color:#f1b4c6;display:inline-block}
+.mary-latido.ml-enviado .ml-boton{opacity:1;background:#73233b}
+.mary-latido.ml-enviado .ml-corazon{animation:ml-beat .75s ease 2}
+.mary-latido .ml-estado{font-size:.82rem;color:#e8b9c6;max-width:32ch}
+.mary-latido .ml-estado:empty{display:none}
+.mary-latido .ml-privacidad{font-size:.73rem;color:#bfaab0;max-width:48ch}
+.mary-latido .ml-desvincular{border:0;background:transparent;color:#bfaab0;font:inherit;font-size:.73rem;text-decoration:underline;cursor:pointer;padding:.25rem}
+.mary-latido.ml-flotante{position:fixed;z-index:64;left:max(12px,env(safe-area-inset-left,0px));bottom:max(16px,calc(env(safe-area-inset-bottom,0px) + 10px));margin:0;align-items:flex-start}
+.mary-latido.ml-flotante .ml-boton{width:46px;height:46px;padding:0;background:#30101b;box-shadow:0 3px 18px #0008}
+.mary-latido.ml-flotante .ml-texto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mary-latido.ml-flotante .ml-estado{position:absolute;bottom:54px;left:0;padding:.5rem .7rem;background:#241019;border:1px solid #744255;border-radius:7px;text-align:left;width:max-content;max-width:min(220px,75vw)}
+body:has(#luz:not([hidden])) .mary-latido.ml-flotante{display:none}
+@media(max-width:680px){.mary-latido.ml-flotante{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+@keyframes ml-beat{0%,100%{transform:scale(1)}40%{transform:scale(1.28)}}
+@media(prefers-reduced-motion:reduce){.mary-latido *{animation:none!important;transition:none!important}}

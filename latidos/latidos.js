@@ -13,7 +13,7 @@ function crear(tipo){
   if(tipo==='portada') bloque.innerHTML='<span class="ml-intro">cada vez que vuelvas, déjame un latido.</span>';
   if(tipo==='final') bloque.innerHTML='<span class="ml-intro">antes de irte, si quieres, déjame saber que estuviste aquí.</span>';
   bloque.insertAdjacentHTML('beforeend','<button type="button" class="ml-boton" aria-label="Dejarte un latido"><span class="ml-corazon" aria-hidden="true">♡</span><span class="ml-texto">dejarte un latido</span></button><span class="ml-estado" role="status" aria-live="polite"></span>');
-  if(tipo==='portada') bloque.insertAdjacentHTML('beforeend','<span class="ml-privacidad">Juanma recibirá la fecha y hora de tu latido y un aviso por WhatsApp si lo ha activado. Entrar a la página no envía nada.</span><button type="button" class="ml-desvincular">desvincular dispositivo</button>');
+  if(tipo==='portada') bloque.insertAdjacentHTML('beforeend','<span class="ml-privacidad">Juanma recibirá la fecha y hora de tu latido y un aviso por telegram si lo ha activado. Entrar a la página no envía nada.</span><button type="button" class="ml-desvincular">desvincular dispositivo</button>');
   const boton=bloque.querySelector('.ml-boton');
   const estado=bloque.querySelector('.ml-estado');
   const mensaje=bloque.querySelector('.ml-texto');
